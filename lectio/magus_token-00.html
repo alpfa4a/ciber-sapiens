@@ -1,0 +1,2395 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magus Ultimus — Transmutador Unicode | segfdo.es</title>
+    
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="manifest" href="images/site.webmanifest">
+
+    <style>
+        :root {
+            --bg-color: #0f111a;
+            --panel-bg: #161824;
+            --panel-border: #26293b;
+            --text-color: #e1e4ed;
+            --header-color: #000fff;
+            --accent-gold: #ffc300;
+            --accent-green: #20c997;
+            --accent-blue: #1976d2;
+            --code-bg: #0b0c10;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: "DejaVu Sans Mono", Monaco, Consolas, monospace;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Navegación Estándar segfdo.es */
+        nav.nav-bar {
+            background: #12131c;
+            padding: 12px 20px;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--header-color);
+        }
+
+        nav.nav-bar a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        nav.nav-bar a:hover {
+            color: var(--accent-gold);
+        }
+
+        .brand-link {
+            color: var(--header-color) !important;
+            font-weight: bold;
+        }
+
+        /* Estructura Principal */
+        .container {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .header {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-left: 4px solid var(--header-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2rem;
+            color: var(--accent-gold);
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            margin-top: 5px;
+            color: #9aa0b4;
+            font-size: 0.95rem;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 280px 1fr 1fr;
+            gap: 15px;
+        }
+
+        .sidebar, .editor-panel, .preview-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .panel-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--panel-border);
+            padding-bottom: 8px;
+        }
+
+        .text-editor {
+            width: 100%;
+            height: 320px;
+            padding: 12px;
+            background: var(--code-bg);
+            color: #20c997;
+            border: 1px solid var(--panel-border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: vertical;
+        }
+
+        .text-editor:focus {
+            outline: none;
+            border-color: var(--header-color);
+        }
+
+        .preview-area {
+            min-height: 320px;
+            padding: 15px;
+            background: var(--code-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 6px;
+            font-size: 16px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: var(--text-color);
+        }
+
+        .shadow-panel {
+            margin-top: 12px;
+            padding: 12px;
+            background: #10131c;
+            border: 1px dashed var(--accent-gold);
+            border-radius: 6px;
+            font-size: 12px;
+            color: #a0a6b8;
+        }
+
+        .shadow-panel pre {
+            margin: 8px 0 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: var(--text-color);
+        }
+
+        .shadow-colors {
+            margin: 10px 0;
+            padding: 8px;
+            border: 1px solid var(--panel-border);
+            border-radius: 4px;
+        }
+
+        .shadow-colors summary {
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .stats-profile {
+            margin-top: 8px;
+            padding: 8px;
+            border: 1px solid var(--panel-border);
+            border-radius: 4px;
+        }
+
+        .stats-profile summary {
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        .shadow-color-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .shadow-color-controls label,
+        .shadow-base-color {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-color);
+        }
+
+        .shadow-output {
+            min-height: 24px;
+            margin-top: 8px;
+            color: var(--text-color);
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .shadow-output code.shadow-code {
+            padding: 0.1em 0.3em;
+            border-radius: 3px;
+            background: #e5e7eb;
+            color: inherit;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            white-space: pre-wrap;
+        }
+
+        .shadow-comparison {
+            display: grid;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .shadow-comparison-label {
+            color: #a0a6b8;
+            font-size: 11px;
+        }
+
+        .shadow-contrast-note {
+            display: block;
+            margin-top: 6px;
+            color: #a0a6b8;
+        }
+
+        .controls {
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        select, button {
+            padding: 7px 12px;
+            border: 1px solid var(--panel-border);
+            border-radius: 4px;
+            font-size: 12px;
+            background: #1e2233;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        select:hover, button:hover {
+            border-color: var(--header-color);
+            background: #252a3e;
+        }
+
+        button.btn-primary {
+            background: var(--header-color);
+            color: white;
+            border: none;
+            font-weight: bold;
+        }
+
+        button.btn-primary:hover {
+            background: #000ccc;
+        }
+
+        .style-btn {
+            background: #23283d;
+            font-size: 11px;
+            padding: 5px 8px;
+        }
+
+        .template-btn {
+            background: #1b2030;
+            padding: 6px 10px;
+            font-size: 12px;
+            margin-bottom: 6px;
+            display: block;
+            width: 100%;
+            text-align: left;
+        }
+
+        .stats, .history, .validation {
+            background: var(--code-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+
+        .stats-item { margin-bottom: 4px; color: #a0a6b8; }
+        .stats-item strong { color: var(--text-color); }
+        .error { color: #ff5555; font-weight: 500; }
+        .success { color: var(--accent-green); font-weight: 500; }
+
+        .status {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--header-color);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .status.show { opacity: 1; }
+
+        /* Manual de uso */
+        .manual-section {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .manual-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            font-size: 13px;
+        }
+
+        /* Sección Apoyo */
+        .support-section {
+            margin-top: 30px;
+            padding: 25px;
+            text-align: center;
+            border-radius: 8px;
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+        }
+
+        .support-buttons-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .support-link-button {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .option-primary {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        .option-secondary {
+            background-color: var(--accent-gold);
+            color: #000;
+        }
+
+        /* Menú Desplegable de Donación (Hover Up) */
+        .support-donation-dropdown-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .donation-options-menu {
+            display: none;
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            background: var(--panel-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            margin-bottom: 8px;
+            border: 1px solid var(--accent-blue);
+            text-align: center;
+            flex-direction: column;
+        }
+
+        .support-donation-dropdown-container:hover .donation-options-menu {
+            display: flex;
+        }
+
+        .menu-option {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            color: var(--text-color);
+            transition: background-color 0.2s;
+            font-weight: 500;
+            border-top: 1px solid var(--panel-border);
+        }
+
+        .menu-option:first-child {
+            border-top: none;
+        }
+
+        .menu-option:hover {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 1px solid var(--panel-border);
+            text-align: center;
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación Superior -->
+    <nav class="nav-bar">
+        <span class="brand-link">
+            <a href="../index.html" class="brand-link">// segfdo.es &gt; ciber-sapiens</a>
+        </span>
+        <div>
+            <a href="tutoriales.html">🛠️ Cuadernos</a> &bull; 
+            <a href="lectio_1.html">📖 Lectio</a> &bull; 
+            <a href="poesia.html">✍️ Poesía</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1>🎭 MAGUS ULTIMUS REFINED</h1>
+            <div class="subtitle">Transmutador de Texto Unicode — Editor Autónomo Client-Side</div>
+        </div>
+        
+        <div class="main-content">
+            <!-- Panel Izquierdo: Herramientas -->
+            <div class="sidebar">
+                <div class="panel-title">🛠️ Herramientas</div>
+                
+                <div class="stats">
+                    <div class="stats-item"><strong>📊 Estadísticas:</strong></div>
+                    <div class="stats-item">Total fuente: <span id="totalChars">0</span> chars</div>
+                    <div class="stats-item">Texto base: <span id="baseCount">0</span></div>
+                    <div class="stats-item">Cursiva: <span id="cursivaCount">0</span></div>
+                    <div class="stats-item">Sans: <span id="sansCount">0</span></div>
+                    <div class="stats-item">Bold: <span id="boldCount">0</span></div>
+                    <div class="stats-item">SansBold: <span id="sansboldCount">0</span></div>
+                    <div class="stats-item">Sans Bold Italic: <span id="sansBoldItalicCount">0</span></div>
+                    <div class="stats-item">Script regular: <span id="scriptRegularCount">0</span></div>
+                    <div class="stats-item">Script Bold: <span id="scriptCount">0</span></div>
+                    <div class="stats-item">Fraktur: <span id="frakturCount">0</span></div>
+                    <div class="stats-item">DoubleStruck: <span id="doublestruckCount">0</span></div>
+                    <div class="stats-item">Monospace: <span id="monospaceCount">0</span></div>
+                    <div class="stats-item">Conteos de estilo acumulativos</div>
+                    <div class="stats-item">Tokens: <span id="tokenCount">0</span></div>
+                    <div class="stats-item">Bloques: <span id="blockCount">0</span></div>
+                    <div class="stats-item">Profundidad: <span id="maxDepth">0</span></div>
+                    <details class="stats-profile">
+                        <summary>Perfil Shadow</summary>
+                        <div class="stats-item">Contenido visible: <span id="visibleContentCount">0</span> grafemas</div>
+                        <div class="stats-item">Cobertura estilizada: <span id="styledContentCount">0</span> / <span id="styledContentTotal">0</span> (<span id="styledContentRate">0%</span> del contenido visible)</div>
+                        <div class="stats-item">Uso exclusivo por estilo (% del contenido visible):</div>
+                        <div class="stats-item">Cursiva: <span id="exclusive-cursiva">0</span> (<span id="exclusive-rate-cursiva">0%</span>)</div>
+                        <div class="stats-item">Sans: <span id="exclusive-sans">0</span> (<span id="exclusive-rate-sans">0%</span>)</div>
+                        <div class="stats-item">Bold: <span id="exclusive-bold">0</span> (<span id="exclusive-rate-bold">0%</span>)</div>
+                        <div class="stats-item">Sans Bold: <span id="exclusive-sans_bold">0</span> (<span id="exclusive-rate-sans_bold">0%</span>)</div>
+                        <div class="stats-item">Sans Bold Italic: <span id="exclusive-sans_bold_italic">0</span> (<span id="exclusive-rate-sans_bold_italic">0%</span>)</div>
+                        <div class="stats-item">Script regular: <span id="exclusive-script">0</span> (<span id="exclusive-rate-script">0%</span>)</div>
+                        <div class="stats-item">Script Bold: <span id="exclusive-script_bold">0</span> (<span id="exclusive-rate-script_bold">0%</span>)</div>
+                        <div class="stats-item">Fraktur: <span id="exclusive-fraktur">0</span> (<span id="exclusive-rate-fraktur">0%</span>)</div>
+                        <div class="stats-item">Double Struck: <span id="exclusive-double_struck">0</span> (<span id="exclusive-rate-double_struck">0%</span>)</div>
+                        <div class="stats-item">Monospace: <span id="exclusive-monospace">0</span> (<span id="exclusive-rate-monospace">0%</span>)</div>
+                    </details>
+                    <div class="stats-item" id="statsStatus" aria-live="polite"></div>
+                </div>
+                
+                <div class="history">
+                    <div class="panel-title">📋 Historial</div>
+                    <button class="style-btn" onclick="undoChange()">⬅️ Deshacer</button>
+                    <button class="style-btn" onclick="redoChange()">➡️ Rehacer</button>
+                    <div style="font-size: 11px; margin-top: 6px; color: #888;">
+                        <span id="historyInfo">Cambios: 0</span>
+                    </div>
+                </div>
+                
+                <div class="validation" id="validationPanel">
+                    <div class="panel-title">✅ Validación</div>
+                    <div id="validationStatus" class="success">Sintaxis correcta</div>
+                </div>
+                
+                <div style="margin-top: 15px;">
+                    <div class="panel-title">📝 Plantillas</div>
+                    <button class="template-btn" onclick="loadTemplate('legal')">⚖️ Legal</button>
+                    <button class="template-btn" onclick="loadTemplate('academic')">🎓 Académico</button>
+                    <button class="template-btn" onclick="loadTemplate('artistic')">🎨 Artístico</button>
+                    <button class="template-btn" onclick="loadTemplate('formula')">🧮 Fórmula</button>
+                </div>
+            </div>
+            
+            <!-- Panel Central: Editor -->
+            <div class="editor-panel">
+                <div class="panel-title">✍️ Editor de Texto</div>
+                
+                <div class="controls">
+                    <select id="baseStyle">
+                        <option value="cursiva">📐 Cursiva (Italic)</option>
+                        <option value="sans">🖊️ Sans</option>
+                        <option value="bold">💪 Negrita (Bold)</option>
+                        <option value="sans_bold">🖊️ SansBold</option>
+                        <option value="sans_bold_italic">🖊️ Sans Bold Italic</option>
+                        <option value="script">✒️ Script regular</option>
+                        <option value="script_bold">🎯 Script Bold</option>
+                        <option value="fraktur">🏛️ Fraktur</option>
+                        <option value="double_struck">⌘ DoubleStruck</option>
+                        <option value="monospace">⌨️ Monospace</option>
+                    </select>
+                    
+                    <select id="fontSelect">
+                        <option value="DejaVu Sans Mono">DejaVu Sans Mono</option>
+                        <option value="Arial Unicode MS">Arial Unicode MS</option>
+                        <option value="Noto Sans">Noto Sans</option>
+                    </select>
+                </div>
+                
+                <div class="controls">
+                    <button class="style-btn" onclick="applyStyleToSelection('cursiva')">📐 Cursiva</button>
+                    <button class="style-btn" onclick="applyStyleToSelection('sans')">🖊️ Sans</button>
+                    <button class="style-btn" onclick="applyStyleToSelection('bold')">💪 Bold</button>
+                    <button class="style-btn" onclick="applyStyleToSelection('sans_bold')">🖊️ SansBold</button>
+                    <button class="style-btn" onclick="applyStyleToSelection('sans_bold_italic')">🖊️ Sans Bold Italic</button>
+                    <button class="style-btn" onclick="applyStyleToSelection('script')">✒️ Script regular</button>
+                    <button class="style-btn" onclick="applyStyleToSelection('script_bold')">🎯 Script Bold</button>
+                    <button class="style-btn" onclick="applyStyleToSelection('fraktur')">🏛️ Fraktur</button>
+                    <button class="style-btn" onclick="applyStyleToSelection('double_struck')">⌘ DoubleStruck</button>
+                    <button class="style-btn" onclick="applyStyleToSelection('monospace')">⌨️ Monospace</button>
+                </div>
+                
+                <textarea 
+                    id="textEditor" 
+                    class="text-editor"
+                    placeholder="Escribe tu texto con marcadores:&#10;La <<script_bold:firma>> del acuerdo..."
+                    oninput="handleInput()"
+                ></textarea>
+                
+                <div style="margin-top: 12px; display: flex; gap: 10px;">
+                    <button class="btn-primary" onclick="processText()">🔄 Procesar</button>
+                    <button onclick="clearEditor()">🗑️ Limpiar</button>
+                </div>
+            </div>
+            
+            <!-- Panel Derecho: Vista Previa -->
+            <div class="preview-panel">
+                <div class="panel-title">👁️ Vista Previa Procesada</div>
+                
+                <div id="previewArea" class="preview-area">Tu texto procesado aparecerá aquí...
+                </div>
+                <div id="shadowPanel" class="shadow-panel" aria-live="polite">
+                    <strong>Modo Shadow</strong>
+                    <details class="shadow-colors">
+                        <summary>Explorar colores por estilo</summary>
+                        <label class="shadow-base-color">
+                            Color base
+                            <input id="shadowBaseColor" type="color" value="#e1e4ed">
+                        </label>
+                        <div id="shadowStyleColors" class="shadow-color-controls"></div>
+                        <small>El color explícito más interno prevalece; si no está activado, se hereda.</small>
+                        <small id="shadowStorageStatus" role="status"></small>
+                    </details>
+                    <div class="shadow-comparison">
+                        <div>
+                            <span class="shadow-comparison-label">Texto normal (sin transformar)</span>
+                            <div id="shadowPlainOutput" class="shadow-output"></div>
+                        </div>
+                        <div>
+                            <span class="shadow-comparison-label">Unicode estilizado (Shadow)</span>
+                            <div id="shadowColoredOutput" class="shadow-output"></div>
+                        </div>
+                    </div>
+                    <small class="shadow-contrast-note">El panel adapta los colores de baja legibilidad al fondo oscuro. Copia y exportación conservan los colores configurados.</small>
+                    <small class="shadow-contrast-note">En Shadow, &lt;code&gt;texto&lt;/code&gt; se muestra literal y en monoespaciado; Legacy no cambia.</small>
+                    <pre id="shadowReport">Esperando entrada...</pre>
+                </div>
+                
+                <div style="margin-top: 15px; display: flex; flex-wrap: wrap; gap: 10px;">
+                    <button class="btn-primary" onclick="copyShadowResult()">📋 Copiar Shadow (con formato)</button>
+                    <button onclick="copyResult()">Copiar Legacy (texto)</button>
+                    <button onclick="exportShadowHTML()">Exportar Shadow HTML</button>
+                    <button onclick="exportHTML()">Exportar Legacy HTML</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manual de Uso Rápido -->
+        <div class="manual-section">
+            <div class="panel-title">📖 Manual de Uso Rápido</div>
+            <div class="manual-grid">
+                <div>
+                    <h4 style="margin: 0 0 8px 0; color: var(--accent-gold);">🎯 Marcadores Básicos</h4>
+                    <ul style="margin: 0; padding-left: 18px; color: #a0a6b8;">
+                        <li><code>&lt;&lt;cursiva:texto&gt;&gt;</code> → 𝑡𝑒𝑥𝑡𝑜</li>
+                        <li><code>&lt;&lt;bold:texto&gt;&gt;</code> → 𝐭𝐞𝐱𝐭𝐨</li>
+                        <li><code>&lt;&lt;sans_bold_italic:texto&gt;&gt;</code> → 𝙩𝙚𝙭𝙩𝙤</li>
+                        <li><code>&lt;&lt;script:texto&gt;&gt;</code> → 𝓉ℯ𝓍𝓉ℴ (Script regular)</li>
+                        <li><code>&lt;&lt;script_bold:texto&gt;&gt;</code> → 𝒕𝒆𝒙𝒕𝒐</li>
+                        <li><code>&lt;&lt;fraktur:texto&gt;&gt;</code> → 𝔱𝔢𝔵𝔱𝔬</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin: 0 0 8px 0; color: var(--accent-gold);">⚡ Atajos de Teclado</h4>
+                    <ul style="margin: 0; padding-left: 18px; color: #a0a6b8;">
+                        <li><kbd>Ctrl+Z</kbd> → Deshacer cambio</li>
+                        <li><kbd>Ctrl+Y</kbd> → Rehacer cambio</li>
+                        <li><kbd>Selección + Botón</kbd> → Envolver estilo</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin: 0 0 8px 0; color: var(--accent-gold);">🎨 Características</h4>
+                    <ul style="margin: 0; padding-left: 18px; color: #a0a6b8;">
+                        <li>Validación en tiempo real</li>
+                        <li>Ejecución 100% en cliente (Sin servidor)</li>
+                        <li>Historial de 20 estados de edición ☕</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Apoyo -->
+        <section class="support-section">
+            <h3 style="color: var(--accent-gold); margin: 0 0 10px 0;">🎭 ¿Encuentras valor en Magus Ultimus? 🎭</h3>
+            <p style="color: #a0a6b8; margin-bottom: 15px;">Este servicio funciona de manera 100% libre, privada y autónoma.</p>
+            
+            <div class="support-buttons-group">
+                <!-- Contenedor Desplegable Restaurado -->
+                <div class="support-donation-dropdown-container">
+                    <span class="support-link-button option-primary">
+                        💰 Donación Directa
+                    </span>
+                    <div class="donation-options-menu">
+                        <a href="https://paypal.me/alpfor/5" target="_blank" rel="noopener noreferrer" class="menu-option">𝐃𝐨𝐧𝐚𝐫 €5</a>
+                        <a href="https://paypal.me/alpfor/10" target="_blank" rel="noopener noreferrer" class="menu-option">𝐃𝐨𝐧𝐚𝐫 €10</a>
+                        <a href="https://paypal.me/alpfor" target="_blank" rel="noopener noreferrer" class="menu-option">𝐃𝐨𝐧𝐚𝐫 𝐎𝐭𝐫𝐨 €</a>
+                    </div>
+                </div>
+
+                <a href="https://www.paypal.com/es/home" target="_blank" rel="noopener noreferrer" class="support-link-button option-secondary">
+                    🎁 Promoción PayPal (Gana 10€)
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <footer>
+        © 2026 segfdo.es &bull; Proyecto Ciber Sapiens &bull; Autor: —@alpha &bull; Todos los derechos reservados
+    </footer>
+
+    <script>
+        // Variables globales de estado
+        let history = [];
+        let historyIndex = -1;
+        let isProcessing = false;
+        let latestLegacyOutput = '';
+        let latestShadowSegments = [];
+        let latestShadowIsValid = false;
+
+        // Mapeos Unicode Completos
+        const unicodeMappings = {
+            cursiva: {
+                'A': '𝐴', 'B': '𝐵', 'C': '𝐶', 'D': '𝐷',
+                'E': '𝐸', 'F': '𝐹', 'G': '𝐺', 'H': '𝐻',
+                'I': '𝐼', 'J': '𝐽', 'K': '𝐾', 'L': '𝐿',
+                'M': '𝑀', 'N': '𝑁', 'O': '𝑂', 'P': '𝑃',
+                'Q': '𝑄', 'R': '𝑅', 'S': '𝑆', 'T': '𝑇',
+                'U': '𝑈', 'V': '𝑉', 'W': '𝑊', 'X': '𝑋',
+                'Y': '𝑌', 'Z': '𝑍',
+                'a': '𝑎', 'b': '𝑏', 'c': '𝑐', 'd': '𝑑',
+                'e': '𝑒', 'f': '𝑓', 'g': '𝑔', 'h': 'ℎ',
+                'i': '𝑖', 'j': '𝑗', 'k': '𝑘', 'l': '𝑙',
+                'm': '𝑚', 'n': '𝑛', 'o': '𝑜', 'p': '𝑝',
+                'q': '𝑞', 'r': '𝑟', 's': '𝑠', 't': '𝑡',
+                'u': '𝑢', 'v': '𝑣', 'w': '𝑤', 'x': '𝑥',
+                'y': '𝑦', 'z': '𝑧', 'Ñ': '𝑁̃', 'ñ': '𝑛̃',
+                'á': '𝑎́', 'é': '𝑒́', 'í': '𝑖́', 'ó': '𝑜́', 'ú': '𝑢́',
+            },
+            bold: {
+                'A': '𝐀', 'B': '𝐁', 'C': '𝐂', 'D': '𝐃', 'E': '𝐄', 'F': '𝐅',
+                'G': '𝐆', 'H': '𝐇', 'I': '𝐈', 'J': '𝐉', 'K': '𝐊', 'L': '𝐋',
+                'M': '𝐌', 'N': '𝐍', 'O': '𝐎', 'P': '𝐏', 'Q': '𝐐', 'R': '𝐑',
+                'S': '𝐒', 'T': '𝐓', 'U': '𝐔', 'V': '𝐕', 'W': '𝐖', 'X': '𝐗',
+                'Y': '𝐘', 'Z': '𝐙', 'a': '𝐚', 'b': '𝐛', 'c': '𝐜', 'd': '𝐝',
+                'e': '𝐞', 'f': '𝐟', 'g': '𝐠', 'h': '𝐡', 'i': '𝐢', 'j': '𝐣',
+                'k': '𝐤', 'l': '𝐥', 'm': '𝐦', 'n': '𝐧', 'o': '𝐨', 'p': '𝐩',
+                'q': '𝐪', 'r': '𝐫', 's': '𝐬', 't': '𝐭', 'u': '𝐮', 'v': '𝐯',
+                'w': '𝐰', 'x': '𝐱', 'y': '𝐲', 'z': '𝐳', 'Ñ': '𝐍̃', 'ñ': '𝐧̃',
+                'á': '𝐚́', 'é': '𝐞́', 'í': '𝐢́', 'ó': '𝐨́', 'ú': '𝐮́'
+            },
+            script: {
+                'A': '𝒜', 'B': 'ℬ', 'C': '𝒞', 'D': '𝒟',
+                'E': 'ℰ', 'F': 'ℱ', 'G': '𝒢', 'H': 'ℋ',
+                'I': 'ℐ', 'J': '𝒥', 'K': '𝒦', 'L': 'ℒ',
+                'M': 'ℳ', 'N': '𝒩', 'O': '𝒪', 'P': '𝒫',
+                'Q': '𝒬', 'R': 'ℛ', 'S': '𝒮', 'T': '𝒯',
+                'U': '𝒰', 'V': '𝒱', 'W': '𝒲', 'X': '𝒳',
+                'Y': '𝒴', 'Z': '𝒵',
+                'a': '𝒶', 'b': '𝒷', 'c': '𝒸', 'd': '𝒹',
+                'e': 'ℯ', 'f': '𝒻', 'g': 'ℊ', 'h': '𝒽',
+                'i': '𝒾', 'j': '𝒿', 'k': '𝓀', 'l': '𝓁',
+                'm': '𝓂', 'n': '𝓃', 'o': 'ℴ', 'p': '𝓅',
+                'q': '𝓆', 'r': '𝓇', 's': '𝓈', 't': '𝓉',
+                'u': '𝓊', 'v': '𝓋', 'w': '𝓌', 'x': '𝓍',
+                'y': '𝓎', 'z': '𝓏',
+                'Ñ': '𝒩̃', 'ñ': '𝓃̃',
+                'Á': '𝒜́', 'É': 'ℰ́', 'Í': 'ℐ́', 'Ó': '𝒪́', 'Ú': '𝒰́',
+                'Ü': '𝒰̈',
+                'á': '𝒶́', 'é': 'ℯ́', 'í': '𝒾́', 'ó': 'ℴ́', 'ú': '𝓊́',
+                'ü': '𝓊̈'
+            },
+            script_bold: {
+                'A': '𝓐', 'B': '𝓑', 'C': '𝓒', 'D': '𝓓',
+                'E': '𝓔', 'F': '𝓕', 'G': '𝓖', 'H': '𝓗',
+                'I': '𝓘', 'J': '𝓙', 'K': '𝓚', 'L': '𝓛',
+                'M': '𝓜', 'N': '𝓝', 'O': '𝓞', 'P': '𝓟',
+                'Q': '𝓠', 'R': '𝓡', 'S': '𝓢', 'T': '𝓣',
+                'U': '𝓤', 'V': '𝓥', 'W': '𝓦', 'X': '𝓧',
+                'Y': '𝓨', 'Z': '𝓩', 
+                'a': '𝓪', 'b': '𝓫', 'c': '𝓬', 'd': '𝓭',
+                'e': '𝓮', 'f': '𝓯', 'g': '𝓰', 'h': '𝓱',
+                'i': '𝓲', 'j': '𝓳', 'k': '𝓴', 'l': '𝓵',
+                'm': '𝓶', 'n': '𝓷', 'o': '𝓸', 'p': '𝓹',
+                'q': '𝓺', 'r': '𝓻', 's': '𝓼', 't': '𝓽',
+                'u': '𝓾', 'v': '𝓿', 'w': '𝔀', 'x': '𝔁',
+                'y': '𝔂', 'z': '𝔃', 'Ñ': '𝓝̃', 'ñ': '𝓷̃',
+                'á': '𝓪́', 'é': '𝓮́', 'í': '𝓲́', 'ó': '𝓸́', 'ú': '𝓾́',
+            },
+            fraktur: {
+                'A': '𝔄', 'B': '𝔅', 'C': 'ℭ', 'D': '𝔇', 'E': '𝔈', 'F': '𝔉',
+                'G': '𝔊', 'H': 'ℌ', 'I': 'ℑ', 'J': '𝔍', 'K': '𝔎', 'L': '𝔏',
+                'M': '𝔐', 'N': '𝔑', 'O': '𝔒', 'P': '𝔓', 'Q': '𝔔', 'R': 'ℜ',
+                'S': '𝔖', 'T': '𝔗', 'U': '𝔘', 'V': '𝔙', 'W': '𝔚', 'X': '𝔛',
+                'Y': '𝔜', 'Z': 'ℨ', 'a': '𝔞', 'b': '𝔟', 'c': '𝔠', 'd': '𝔡',
+                'e': '𝔢', 'f': '𝔣', 'g': '𝔤', 'h': '𝔥', 'i': '𝔦', 'j': '𝔧',
+                'k': '𝔨', 'l': '𝔩', 'm': '𝔪', 'n': '𝔫', 'o': '𝔬', 'p': '𝔭',
+                'q': '𝔮', 'r': '𝔯', 's': '𝔰', 't': '𝔱', 'u': '𝔲', 'v': '𝔳',
+                'w': '𝔴', 'x': '𝔵', 'y': '𝔶', 'z': '𝔷', 'Ñ': '𝔑̃', 'ñ': '𝔫̃',
+                'á': '𝔞́', 'é': '𝔢́', 'í': '𝔦́', 'ó': '𝔬́', 'ú': '𝔲́'
+            },
+            double_struck: {
+                'A': '𝔸', 'B': '𝔹', 'C': 'ℂ', 'D': '𝔻', 'E': '𝔼', 'F': '𝔽',
+                'G': '𝔾', 'H': 'ℍ', 'I': '𝕀', 'J': '𝕁', 'K': '𝕂', 'L': '𝕃',
+                'M': '𝕄', 'N': 'ℕ', 'O': '𝕆', 'P': 'ℙ', 'Q': 'ℚ', 'R': 'ℝ',
+                'S': '𝕊', 'T': '𝕋', 'U': '𝕌', 'V': '𝕍', 'W': '𝕎', 'X': '𝕏',
+                'Y': '𝕐', 'Z': 'ℤ', 'a': '𝕒', 'b': '𝕓', 'c': '𝕔', 'd': '𝕕',
+                'e': '𝕖', 'f': '𝕗', 'g': '𝕘', 'h': '𝕙', 'i': '𝕚', 'j': '𝕛',
+                'k': '𝕜', 'l': '𝕝', 'm': '𝕞', 'n': '𝕟', 'o': '𝕠', 'p': '𝕡',
+                'q': '𝕢', 'r': '𝕣', 's': '𝕤', 't': '𝕥', 'u': '𝕦', 'v': '𝕧',
+                'w': '𝕨', 'x': '𝕩', 'y': '𝕪', 'z': '𝕫', 'Ñ': '𝔑̃', 'ñ': '𝔫̃',
+                'á': '𝔞́', 'é': '𝔢́', 'í': '𝔦́', 'ó': '𝔬́', 'ú': '𝔲́'
+            },
+            monospace: {
+                'A': '𝙰', 'B': '𝙱', 'C': '𝙲', 'D': '𝙳', 'E': '𝙴', 'F': '𝙵',
+                'G': '𝙶', 'H': '𝙷', 'I': '𝙸', 'J': '𝙹', 'K': '𝙺', 'L': '𝙻',
+                'M': '𝙼', 'N': '𝙽', 'O': '𝙾', 'P': '𝙿', 'Q': '𝚀', 'R': '𝚁',
+                'S': '𝚂', 'T': '𝚃', 'U': '𝚄', 'V': '𝚅', 'W': '𝚆', 'X': '𝚇',
+                'Y': '𝚈', 'Z': '𝚉', 'a': '𝚊', 'b': '𝚋', 'c': '𝚌', 'd': '𝚍',
+                'e': '𝚎', 'f': '𝚏', 'g': '𝚐', 'h': '𝚑', 'i': '𝚒', 'j': '𝚓',
+                'k': '𝚔', 'l': '𝚕', 'm': '𝚖', 'n': '𝚗', 'o': '𝚘', 'p': '𝚙',
+                'q': '𝚚', 'r': '𝚛', 's': '𝚜', 't': '𝚝', 'u': '𝚞', 'v': '𝚟',
+                'w': '𝚠', 'x': '𝚡', 'y': '𝚢', 'z': '𝚣',
+
+                'Ñ': '𝙽̃', 'ñ': '𝚗̃',
+                'á': '𝚊́', 'é': '𝚎́', 'í': '𝚒́', 'ó': '𝚘́', 'ú': '𝚞́'
+            },
+            sans_bold: {
+                'A': '𝗔', 'B': '𝗕', 'C': '𝗖', 'D': '𝗗', 'E': '𝗘', 'F': '𝗙',
+                'G': '𝗚', 'H': '𝗛', 'I': '𝗜', 'J': '𝗝', 'K': '𝗞', 'L': '𝗟',
+                'M': '𝗠', 'N': '𝗡', 'O': '𝗢', 'P': '𝗣', 'Q': '𝗤', 'R': '𝗥',
+                'S': '𝗦', 'T': '𝗧', 'U': '𝗨', 'V': '𝗩', 'W': '𝗪', 'X': '𝗫',
+                'Y': '𝗬', 'Z': '𝗭', 'a': '𝗮', 'b': '𝗯', 'c': '𝗰', 'd': '𝗱',
+                'e': '𝗲', 'f': '𝗳', 'g': '𝗴', 'h': '𝗵', 'i': '𝗶', 'j': '𝗷',
+                'k': '𝗸', 'l': '𝗹', 'm': '𝗺', 'n': '𝗻', 'o': '𝗼', 'p': '𝗽',
+                'q': '𝗾', 'r': '𝗿', 's': '𝘀', 't': '𝘁', 'u': '𝘂', 'v': '𝘃',
+                'w': '𝘄', 'x': '𝘅', 'y': '𝘆', 'z': '𝘇',
+                
+                'Ñ': '𝗡̃', 'ñ': '𝗻̃',
+                'á': '𝗮́', 'é': '𝗲́', 'í': '𝗶́', 'ó': '𝗼́', 'ú': '𝘂́'
+            },
+            sans_bold_italic: {
+                'A': '𝘼', 'B': '𝘽', 'C': '𝘾', 'D': '𝘿', 'E': '𝙀', 'F': '𝙁',
+                'G': '𝙂', 'H': '𝙃', 'I': '𝙄', 'J': '𝙅', 'K': '𝙆', 'L': '𝙇',
+                'M': '𝙈', 'N': '𝙉', 'O': '𝙊', 'P': '𝙋', 'Q': '𝙌', 'R': '𝙍',
+                'S': '𝙎', 'T': '𝙏', 'U': '𝙐', 'V': '𝙑', 'W': '𝙒', 'X': '𝙓',
+                'Y': '𝙔', 'Z': '𝙕',
+                'a': '𝙖', 'b': '𝙗', 'c': '𝙘', 'd': '𝙙', 'e': '𝙚', 'f': '𝙛',
+                'g': '𝙜', 'h': '𝙝', 'i': '𝙞', 'j': '𝙟', 'k': '𝙠', 'l': '𝙡',
+                'm': '𝙢', 'n': '𝙣', 'o': '𝙤', 'p': '𝙥', 'q': '𝙦', 'r': '𝙧',
+                's': '𝙨', 't': '𝙩', 'u': '𝙪', 'v': '𝙫', 'w': '𝙬', 'x': '𝙭',
+                'y': '𝙮', 'z': '𝙯',
+                'Ñ': '𝙉̃', 'ñ': '𝙣̃',
+                'Á': '𝘼́', 'É': '𝙀́', 'Í': '𝙄́', 'Ó': '𝙊́', 'Ú': '𝙐́',
+                'Ü': '𝙐̈',
+                'á': '𝙖́', 'é': '𝙚́', 'í': '𝙞́', 'ó': '𝙤́', 'ú': '𝙪́',
+                'ü': '𝙪̈'
+            },
+            sans: {
+                'A': '𝖠', 'B': '𝖡', 'C': '𝖢', 'D': '𝖣',
+                'E': '𝖤', 'F': '𝖥', 'G': '𝖦', 'H': '𝖧',
+                'I': '𝖨', 'J': '𝖩', 'K': '𝖪', 'L': '𝖫',
+                'M': '𝖬', 'N': '𝖭', 'O': '𝖮', 'P': '𝖯',
+                'Q': '𝖰', 'R': '𝖱', 'S': '𝖲', 'T': '𝖳',
+                'U': '𝖴', 'V': '𝖵', 'W': '𝖶', 'X': '𝖷',
+                'Y': '𝖸', 'Z': '𝖹',
+
+                'a': '𝖺', 'b': '𝖻', 'c': '𝖼', 'd': '𝖽',
+                'e': '𝖾', 'f': '𝖿', 'g': '𝗀', 'h': '𝗁',
+                'i': '𝗂', 'j': '𝗃', 'k': '𝗄', 'l': '𝗅',
+                'm': '𝗆', 'n': '𝗇', 'o': '𝗈', 'p': '𝗉',
+                'q': '𝗊', 'r': '𝗋', 's': '𝗌', 't': '𝗍',
+                'u': '𝗎', 'v': '𝗏', 'w': '𝗐', 'x': '𝗑',
+                'y': '𝗒', 'z': '𝗓',
+
+                'Ñ': '𝖭̃',
+                'ñ': '𝗇̃',
+
+                'á': '𝖺́',
+                'é': '𝖾́',
+                'í': '𝗂́',
+                'ó': '𝗈́',
+                'ú': '𝗎́'
+            }
+        };
+
+        const templates = {
+            legal: "El <<script_bold:contrato>> firmado en <<fraktur:Madrid>> establece que...",
+            academic: "El <<bold:teorema>> de <<fraktur:Pitágoras>> demuestra que <<script_bold:a² + b² = c²>>",
+            artistic: "La <<script_bold:belleza>> reside en los <<fraktur:detalles>> más <<bold:pequeños>>",
+            formula: "La ecuación <<script_bold:E = mc²>> revolucionó la <<fraktur:física>> moderna"
+        };
+        function applyStyleToSelection(style) {
+            const editor = document.getElementById('textEditor');
+            const start = editor.selectionStart;
+            const end = editor.selectionEnd;
+            const selectedText = editor.value.substring(start, end);
+
+            if (selectedText.length === 0) {
+                showStatus('❌ Selecciona texto primero');
+                return;
+            }
+
+            const wrappedText = `<<${style}:${selectedText}>>`;
+            const beforeText = editor.value.substring(0, start);
+            const afterText = editor.value.substring(end);
+
+            saveToHistory();
+            editor.value = beforeText + wrappedText + afterText;
+
+            const newPosition = start + wrappedText.length;
+            editor.setSelectionRange(newPosition, newPosition);
+            editor.focus();
+
+            processText();
+            updateStats();
+            updateValidation();
+            showStatus(`✅ Aplicado estilo ${style}`);
+        }
+
+        // Combinaciones diacríticas admitidas para el español
+        const combinacionesEspanolas = new Set([
+            'a\u0301', 'e\u0301', 'i\u0301', 'o\u0301', 'u\u0301',
+            'A\u0301', 'E\u0301', 'I\u0301', 'O\u0301', 'U\u0301',
+            'n\u0303', 'N\u0303',
+            'u\u0308', 'U\u0308'
+        ]);
+
+        const segmentador = new Intl.Segmenter('es', {
+            granularity: 'grapheme'
+        });
+
+        function countGraphemes(text) {
+            return [...segmentador.segment(text || '')].length;
+        }
+
+// Motor experimental B, pasa a definitivo
+function convertToUnicode(text, style) {
+    const mapping = unicodeMappings[style] || unicodeMappings.fraktur;
+
+    return [...segmentador.segment(text)]
+        .map(({ segment }) => {
+            const descompuesto = segment.normalize('NFD');
+            const caracteres = [...descompuesto];
+
+            // Caracteres sin marcas combinantes
+            if (caracteres.length === 1) {
+                return mapping[caracteres[0]] || segment;
+            }
+
+            // Combinaciones diacríticas admitidas
+            if (
+                caracteres.length === 2 &&
+                combinacionesEspanolas.has(descompuesto)
+            ) {
+                return (mapping[caracteres[0]] || caracteres[0])
+                    + caracteres[1];
+            }
+
+            // Cualquier otra combinación se conserva intacta
+            return segment;
+        })
+        .join('');
+}
+
+        function validateMarkers(text) {
+            try {
+                const ast = new MLSParser(new TokenStream(lexerMLS(text))).parseDocument();
+                return new MLSValidatorVisitor().validate(ast);
+            } catch (error) {
+                if (error instanceof MLSParseError) {
+                    return [error.message];
+                }
+                return ['Error interno al validar el marcado'];
+            }
+        }
+
+        function updateValidation() {
+            const editor = document.getElementById('textEditor');
+            const validationStatus = document.getElementById('validationStatus');
+            const errors = validateMarkers(editor.value);
+
+            if (errors.length === 0) {
+                validationStatus.className = 'success';
+                validationStatus.textContent = '✅ Sintaxis correcta';
+            } else {
+                validationStatus.className = 'error';
+                validationStatus.textContent = '❌ ' + errors[0];
+            }
+        }
+
+        const MLSTokenType = Object.freeze({
+            OPEN_BLOCK: 'OPEN_BLOCK',
+            CLOSE_BLOCK: 'CLOSE_BLOCK',
+            COLON: 'COLON',
+            IDENTIFIER: 'IDENTIFIER',
+            TEXT: 'TEXT',
+            EOF: 'EOF'
+        });
+
+        class MLSToken {
+            constructor(type, value = null, start = 0, end = start, line = 1, column = 1) {
+                this.type = type;
+                this.value = value;
+                this.start = start;
+                this.end = end;
+                this.line = line;
+                this.column = column;
+            }
+        }
+
+        function lexerMLS(input) {
+            const source = String(input ?? '');
+            const tokens = [];
+            let i = 0;
+            let line = 1;
+            let column = 1;
+            let expectIdentifier = false;
+
+            const advance = (length) => {
+                for (let offset = 0; offset < length; offset++) {
+                    if (source[i + offset] === '\n') {
+                        line++;
+                        column = 1;
+                    } else {
+                        column++;
+                    }
+                }
+                i += length;
+            };
+
+            while (i < source.length) {
+                const start = i;
+                const startLine = line;
+                const startColumn = column;
+
+                if (source.startsWith('<<', i)) {
+                    advance(2);
+                    tokens.push(new MLSToken(
+                        MLSTokenType.OPEN_BLOCK,
+                        '<<',
+                        start,
+                        i,
+                        startLine,
+                        startColumn
+                    ));
+                    expectIdentifier = true;
+                    continue;
+                }
+
+                if (source.startsWith('>>', i)) {
+                    advance(2);
+                    tokens.push(new MLSToken(
+                        MLSTokenType.CLOSE_BLOCK,
+                        '>>',
+                        start,
+                        i,
+                        startLine,
+                        startColumn
+                    ));
+                    expectIdentifier = false;
+                    continue;
+                }
+
+                if (source[i] === ':') {
+                    advance(1);
+                    tokens.push(new MLSToken(
+                        MLSTokenType.COLON,
+                        ':',
+                        start,
+                        i,
+                        startLine,
+                        startColumn
+                    ));
+                    expectIdentifier = false;
+                    continue;
+                }
+
+                let text = '';
+                while (
+                    i < source.length &&
+                    !source.startsWith('<<', i) &&
+                    !source.startsWith('>>', i) &&
+                    source[i] !== ':'
+                ) {
+                    text += source[i];
+                    advance(1);
+                }
+
+                if (text.length) {
+                    tokens.push(new MLSToken(
+                        expectIdentifier ? MLSTokenType.IDENTIFIER : MLSTokenType.TEXT,
+                        text,
+                        start,
+                        i,
+                        startLine,
+                        startColumn
+                    ));
+                    expectIdentifier = false;
+                }
+            }
+
+            tokens.push(new MLSToken(
+                MLSTokenType.EOF,
+                null,
+                i,
+                i,
+                line,
+                column
+            ));
+
+            return tokens;
+        }
+
+/* =======================================
+TOKEN STREAM (FASE 8.2-B)
+======================================= */
+
+    class TokenStream {
+        #tokens;
+        #position = 0;
+
+        constructor(tokens = []) {
+            if (!Array.isArray(tokens)) {
+                throw new TypeError('TokenStream requiere un array de tokens');
+            }
+            if (!tokens.every(token => token instanceof MLSToken)) {
+                throw new TypeError('TokenStream requiere tokens MLSToken');
+            }
+            this.#tokens = [...tokens];
+        }
+
+        get position() {
+            return this.#position;
+        }
+
+        get length() {
+            return this.#tokens.length;
+        }
+
+        peek() {
+            return this.#tokens[this.#position] ?? null;
+        }
+
+        next() {
+            const token = this.peek();
+
+            if (token) {
+                this.#position++;
+            }
+
+            return token;
+        }
+
+        match(type) {
+            return this.peek()?.type === type;
+        }
+
+        consume(type) {
+            const token = this.peek();
+
+            if (!token) {
+                throw new MLSParseError(
+                    'EOF_UNEXPECTED',
+                    `EOF inesperado. Se esperaba ${type}`
+                );
+            }
+
+            if (token.type !== type) {
+                throw new MLSParseError(
+                    'UNEXPECTED_TOKEN',
+                    `Se esperaba ${type} pero se encontró ${token.type}`,
+                    token
+                );
+            }
+
+            this.#position++;
+            return token;
+        }
+
+        lookahead(offset = 1) {
+            if (!Number.isInteger(offset) || offset < 0) {
+                throw new RangeError('lookahead requiere un desplazamiento entero no negativo');
+            }
+
+            return this.#tokens[this.#position + offset] ?? null;
+        }
+
+        eof() {
+            return this.#position >= this.#tokens.length || this.match('EOF');
+        }
+
+        reset(position = 0) {
+            if (!Number.isInteger(position) || position < 0 || position > this.#tokens.length) {
+                throw new RangeError('La posición inicial de TokenStream no es válida');
+            }
+            this.#position = position;
+            return this;
+        }
+
+        snapshot() {
+            return this.#position;
+        }
+    }
+
+    class MLSParseError extends Error {
+        constructor(code, message, token = null) {
+            super(message);
+            this.name = 'MLSParseError';
+            this.code = code;
+            this.token = token;
+        }
+    }
+
+    class ASTNode {
+        constructor(start = null, end = null) {
+            this.start = start;
+            this.end = end;
+        }
+
+        accept(visitor) {
+            throw new TypeError('El nodo AST debe implementar accept()');
+        }
+    }
+
+    class DocumentNode extends ASTNode {
+        constructor(children = []) {
+            const first = children[0] ?? null;
+            const last = children[children.length - 1] ?? null;
+            super(first?.start ?? null, last?.end ?? null);
+            this.kind = 'Document';
+            this.children = children;
+        }
+
+        accept(visitor) {
+            return visitor.visitDocument(this);
+        }
+    }
+
+    class TextNode extends ASTNode {
+        constructor(value, start = null, end = null) {
+            super(start, end);
+            this.value = value;
+            this.kind = 'Text';
+        }
+
+        accept(visitor) {
+            return visitor.visitText(this);
+        }
+    }
+
+    class StyleNode extends ASTNode {
+        constructor(style, children = [], start = null, end = null) {
+            super(start, end);
+            this.style = style;
+            this.children = children;
+            this.kind = 'Style';
+        }
+
+        accept(visitor) {
+            return visitor.visitStyle(this);
+        }
+    }
+
+    class MLSParser {
+        constructor(stream) {
+            if (!(stream instanceof TokenStream)) {
+                throw new TypeError('MLSParser requiere un TokenStream');
+            }
+            this.stream = stream;
+        }
+
+        parseDocument() {
+            const children = [];
+
+            while (!this.stream.eof()) {
+                if (this.stream.match('TEXT')) {
+                    const token = this.stream.next();
+                    children.push(new TextNode(token.value, token.start, token.end));
+                } else if (this.stream.match('OPEN_BLOCK')) {
+                    children.push(this.parseBlock());
+                } else if (this.stream.match('CLOSE_BLOCK')) {
+                    const token = this.stream.next();
+                    throw new MLSParseError(
+                        'UNEXPECTED_CLOSE',
+                        'Marcador de cierre sin abrir',
+                        token
+                    );
+                } else if (this.stream.match('COLON')) {
+                    const token = this.stream.next();
+                    children.push(new TextNode(token.value, token.start, token.end));
+                } else {
+                    const token = this.stream.next();
+                    throw new MLSParseError(
+                        'UNEXPECTED_TOKEN',
+                        'Secuencia MLS inesperada',
+                        token
+                    );
+                }
+            }
+
+            return new DocumentNode(children);
+        }
+
+        parseBlock() {
+            const openToken = this.stream.consume('OPEN_BLOCK');
+
+            if (this.stream.match('COLON')) {
+                throw new MLSParseError(
+                    'STYLE_MISSING',
+                    'Falta el estilo del marcador',
+                    this.stream.peek()
+                );
+            }
+
+            if (!this.stream.match('IDENTIFIER')) {
+                if (this.stream.eof()) {
+                    throw new MLSParseError(
+                        'UNCLOSED_BLOCK',
+                        '1 marcador(es) sin cerrar',
+                        openToken
+                    );
+                }
+                throw new MLSParseError(
+                    'UNCLOSED_BLOCK',
+                    '1 marcador(es) sin cerrar',
+                    this.stream.peek()
+                );
+            }
+
+            const styleToken = this.stream.next();
+            const style = styleToken.value.trim();
+
+            if (!style) {
+                throw new MLSParseError(
+                    'STYLE_MISSING',
+                    'Falta el estilo del marcador',
+                    styleToken
+                );
+            }
+
+            if (!this.stream.match('COLON')) {
+                throw new MLSParseError(
+                    'UNCLOSED_BLOCK',
+                    '1 marcador(es) sin cerrar',
+                    styleToken
+                );
+            }
+            this.stream.consume('COLON');
+
+            if (this.stream.match('CLOSE_BLOCK')) {
+                throw new MLSParseError(
+                    'EMPTY_BLOCK',
+                    'El bloque no puede estar vacío',
+                    this.stream.peek()
+                );
+            }
+
+            const children = [];
+            while (!this.stream.eof() && !this.stream.match('CLOSE_BLOCK')) {
+                if (this.stream.match('OPEN_BLOCK')) {
+                    children.push(this.parseBlock());
+                } else if (this.stream.match('TEXT')) {
+                    const token = this.stream.next();
+                    children.push(new TextNode(token.value, token.start, token.end));
+                } else if (this.stream.match('COLON')) {
+                    const token = this.stream.next();
+                    children.push(new TextNode(token.value, token.start, token.end));
+                } else {
+                    this.stream.next();
+                }
+            }
+
+            if (!this.stream.match('CLOSE_BLOCK')) {
+                throw new MLSParseError(
+                    'UNCLOSED_BLOCK',
+                    '1 marcador(es) sin cerrar',
+                    openToken
+                );
+            }
+            const closeToken = this.stream.consume('CLOSE_BLOCK');
+
+            return new StyleNode(
+                style,
+                children,
+                openToken.start,
+                closeToken.end
+            );
+        }
+    }
+
+    class MLSContextStack {
+        constructor(baseStyle = null, baseColor = '#e1e4ed', styleColors = {}) {
+            this.baseStyle = baseStyle;
+            this.baseColor = baseColor;
+            this.styleColors = styleColors;
+            this.styles = [];
+        }
+
+        push(style) {
+            if (typeof style === 'string' && unicodeMappings[style]) {
+                this.styles.push(style);
+            }
+        }
+
+        pop() {
+            return this.styles.pop();
+        }
+
+        peek() {
+            return this.styles[this.styles.length - 1] ?? null;
+        }
+
+        compose() {
+            let effectiveColor = this.baseColor;
+            for (let index = this.styles.length - 1; index >= 0; index--) {
+                const color = this.styleColors[this.styles[index]];
+                if (color) {
+                    effectiveColor = color;
+                    break;
+                }
+            }
+
+            return {
+                baseStyle: this.baseStyle,
+                styles: [...this.styles],
+                effectiveStyle:
+                    this.peek() ||
+                    this.baseStyle ||
+                    'fraktur',
+                effectiveColor
+            };
+        }
+
+        snapshot() {
+            return [...this.styles];
+        }
+    }
+
+    class MLSShadowRenderVisitor {
+        constructor(baseStyle, baseColor, styleColors) {
+            this.context = new MLSContextStack(baseStyle, baseColor, styleColors);
+            this.output = [];
+            this.segments = [];
+        }
+
+        render(ast) {
+            this.output = [];
+            this.segments = [];
+            ast.accept(this);
+            return this.output.join('');
+        }
+
+        visitDocument(node) {
+            node.children.forEach(child => child.accept(this));
+        }
+
+        visitText(node) {
+            const effective = this.context.compose();
+            const codePattern = /<code>([\s\S]*?)<\/code>/g;
+            let lastIndex = 0;
+            let match;
+
+            const appendStyledText = text => {
+                if (!text) {
+                    return;
+                }
+                const converted = convertToUnicode(text, effective.effectiveStyle);
+                this.output.push(converted);
+                this.segments.push({
+                    text: converted,
+                    color: effective.effectiveColor,
+                    kind: 'text'
+                });
+            };
+
+            while ((match = codePattern.exec(node.value)) !== null) {
+                appendStyledText(node.value.slice(lastIndex, match.index));
+                this.output.push(match[1]);
+                this.segments.push({
+                    text: match[1],
+                    color: effective.effectiveColor,
+                    kind: 'code'
+                });
+                lastIndex = codePattern.lastIndex;
+            }
+
+            appendStyledText(node.value.slice(lastIndex));
+        }
+
+        visitStyle(node) {
+            this.context.push(node.style);
+            node.children.forEach(child => child.accept(this));
+            this.context.pop();
+        }
+    }
+
+    function maskShadowCodeSpans(text) {
+        const codeRanges = [];
+        const pattern = /<code>([\s\S]*?)<\/code>/g;
+        let match;
+
+        while ((match = pattern.exec(text)) !== null) {
+            codeRanges.push({
+                start: match.index,
+                end: pattern.lastIndex
+            });
+        }
+
+        if (codeRanges.length === 0) {
+            return { text, codeRanges };
+        }
+
+        const masked = text.split('');
+        codeRanges.forEach(({ start, end }) => {
+            for (let index = start; index < end; index++) {
+                if (masked[index] !== '\n' && masked[index] !== '\r') {
+                    masked[index] = ' ';
+                }
+            }
+        });
+
+        return {
+            text: masked.join(''),
+            codeRanges
+        };
+    }
+
+    function restoreShadowAstText(node, source) {
+        if (node instanceof TextNode) {
+            node.value = source.slice(node.start, node.end);
+            return;
+        }
+        node.children.forEach(child => restoreShadowAstText(child, source));
+    }
+
+    const SHADOW_COLOR_STYLES = [
+        ['cursiva', 'Cursiva'],
+        ['sans', 'Sans'],
+        ['bold', 'Bold'],
+        ['sans_bold', 'Sans Bold'],
+        ['sans_bold_italic', 'Sans Bold Italic'],
+        ['script', 'Script regular'],
+        ['script_bold', 'Script Bold'],
+        ['fraktur', 'Fraktur'],
+        ['double_struck', 'Double Struck'],
+        ['monospace', 'Monospace']
+    ];
+    const SHADOW_COLOR_STORAGE_KEY = 'magus.shadow.colors.v1';
+
+    function isHexColor(value) {
+        return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+    }
+
+    function restoreShadowColorSettings() {
+        const status = document.getElementById('shadowStorageStatus');
+        let saved;
+
+        try {
+            const serialized = window.localStorage.getItem(SHADOW_COLOR_STORAGE_KEY);
+            if (!serialized) {
+                return;
+            }
+            saved = JSON.parse(serialized);
+        } catch (error) {
+            status.textContent =
+                `No se pudieron recuperar los colores en este navegador: ${error.message}`;
+            return;
+        }
+
+        if (saved?.version !== 1 || !saved.styles || typeof saved.styles !== 'object') {
+            status.textContent = 'La configuración guardada tiene un formato no reconocido.';
+            return;
+        }
+
+        if (isHexColor(saved.baseColor)) {
+            document.getElementById('shadowBaseColor').value = saved.baseColor;
+        }
+
+        SHADOW_COLOR_STYLES.forEach(([style]) => {
+            const storedStyle = saved.styles[style];
+            if (!storedStyle || typeof storedStyle !== 'object') {
+                return;
+            }
+            const enabled = document.getElementById(`shadowColorEnabled-${style}`);
+            const color = document.getElementById(`shadowColor-${style}`);
+            enabled.checked = storedStyle.enabled === true;
+            if (isHexColor(storedStyle.color)) {
+                color.value = storedStyle.color;
+            }
+        });
+
+        status.textContent = 'Configuración de color guardada en este navegador.';
+    }
+
+    function persistShadowColorSettings() {
+        const styles = {};
+        SHADOW_COLOR_STYLES.forEach(([style]) => {
+            styles[style] = {
+                enabled: document.getElementById(`shadowColorEnabled-${style}`).checked,
+                color: document.getElementById(`shadowColor-${style}`).value
+            };
+        });
+
+        const settings = {
+            version: 1,
+            baseColor: document.getElementById('shadowBaseColor').value,
+            styles
+        };
+
+        const status = document.getElementById('shadowStorageStatus');
+        try {
+            window.localStorage.setItem(
+                SHADOW_COLOR_STORAGE_KEY,
+                JSON.stringify(settings)
+            );
+            status.textContent = 'Configuración de color guardada en este navegador.';
+        } catch (error) {
+            status.textContent =
+                `No se pudieron guardar los colores en este navegador: ${error.message}`;
+        }
+    }
+
+    function initializeShadowColorControls() {
+        const container = document.getElementById('shadowStyleColors');
+
+        SHADOW_COLOR_STYLES.forEach(([style, labelText]) => {
+            const label = document.createElement('label');
+            const enabled = document.createElement('input');
+            const color = document.createElement('input');
+
+            enabled.type = 'checkbox';
+            enabled.id = `shadowColorEnabled-${style}`;
+            enabled.setAttribute('aria-label', `Activar color para ${labelText}`);
+
+            color.type = 'color';
+            color.id = `shadowColor-${style}`;
+            color.value = '#ffffff';
+            color.setAttribute('aria-label', `Color de ${labelText}`);
+
+            label.appendChild(enabled);
+            label.appendChild(document.createTextNode(labelText));
+            label.appendChild(color);
+            container.appendChild(label);
+
+            enabled.addEventListener('change', () => {
+                persistShadowColorSettings();
+                processText();
+            });
+            color.addEventListener('input', () => {
+                enabled.checked = true;
+                processText();
+            });
+            color.addEventListener('change', persistShadowColorSettings);
+        });
+
+        const baseColor = document.getElementById('shadowBaseColor');
+        baseColor.addEventListener('input', processText);
+        baseColor.addEventListener('change', persistShadowColorSettings);
+        restoreShadowColorSettings();
+    }
+
+    function readShadowColorSettings() {
+        const styleColors = {};
+        SHADOW_COLOR_STYLES.forEach(([style]) => {
+            const enabled = document.getElementById(`shadowColorEnabled-${style}`);
+            if (enabled.checked) {
+                styleColors[style] = document.getElementById(`shadowColor-${style}`).value;
+            }
+        });
+        return {
+            baseColor: document.getElementById('shadowBaseColor').value,
+            styleColors
+        };
+    }
+
+    function getShadowPanelColor(configuredColor) {
+        if (!isHexColor(configuredColor)) {
+            return '#e1e4ed';
+        }
+
+        const surfaceColor = '#10131c';
+
+        if (getContrastRatio(configuredColor, surfaceColor) >= 4.5) {
+            return configuredColor;
+        }
+
+        return '#e1e4ed';
+    }
+
+    function getContrastRatio(first, second) {
+        const luminance = hex => {
+            const channels = [1, 3, 5].map(offset =>
+                parseInt(hex.slice(offset, offset + 2), 16) / 255
+            ).map(channel =>
+                channel <= 0.03928
+                    ? channel / 12.92
+                    : Math.pow((channel + 0.055) / 1.055, 2.4)
+            );
+            return (
+                0.2126 * channels[0] +
+                0.7152 * channels[1] +
+                0.0722 * channels[2]
+            );
+        };
+        const lighter = Math.max(luminance(first), luminance(second));
+        const darker = Math.min(luminance(first), luminance(second));
+        return (lighter + 0.05) / (darker + 0.05);
+    }
+
+    function renderShadowSegments(segments) {
+        const output = document.getElementById('shadowColoredOutput');
+        output.textContent = '';
+        segments.forEach(segment => {
+            if (segment.kind === 'code') {
+                const code = document.createElement('code');
+                code.className = 'shadow-code';
+                code.style.color = segment.color;
+                code.textContent = segment.text;
+                output.appendChild(code);
+                return;
+            }
+
+            const span = document.createElement('span');
+            const panelColor = getShadowPanelColor(segment.color);
+            span.style.color = panelColor;
+            if (panelColor !== segment.color) {
+                span.title = `Color original configurado: ${segment.color}`;
+            }
+            span.textContent = segment.text;
+            output.appendChild(span);
+        });
+    }
+
+    function extractPlainTextFromAst(node) {
+        if (node instanceof TextNode) {
+            return node.value;
+        }
+        return node.children
+            .map(child => extractPlainTextFromAst(child))
+            .join('')
+            .replace(/<code>([\s\S]*?)<\/code>/g, '$1');
+    }
+
+    function updateShadowFontFamily() {
+        const fontFamily = document.getElementById('fontSelect').value;
+        document.getElementById('shadowPlainOutput').style.fontFamily = fontFamily;
+        document.getElementById('shadowColoredOutput').style.fontFamily = fontFamily;
+    }
+
+    function astToShadowSummary(ast) {
+        function formatNode(node, depth = 0) {
+            const indent = '  '.repeat(depth);
+            if (node instanceof TextNode) {
+                return `${indent}Text("${node.value}")`;
+            }
+            if (node instanceof StyleNode) {
+                const lines = [`${indent}Style("${node.style}")`];
+                node.children.forEach(child => lines.push(formatNode(child, depth + 1)));
+                return lines.join('\n');
+            }
+            if (node instanceof DocumentNode) {
+                const lines = [`${indent}Document`];
+                node.children.forEach(child => lines.push(formatNode(child, depth + 1)));
+                return lines.join('\n');
+            }
+            return `${indent}${node.kind || 'Node'}`;
+        }
+        return formatNode(ast);
+    }
+
+    function runShadowMode(text, legacyOutput) {
+        try {
+            const maskedSource = maskShadowCodeSpans(text).text;
+            const ast = new MLSParser(
+                new TokenStream(lexerMLS(maskedSource))
+            ).parseDocument();
+            restoreShadowAstText(ast, text);
+            const baseStyle = document.getElementById('baseStyle').value;
+            const colorSettings = readShadowColorSettings();
+            const visitor = new MLSShadowRenderVisitor(
+                baseStyle,
+                colorSettings.baseColor,
+                colorSettings.styleColors
+            );
+            const shadowOutput = visitor.render(ast);
+            const equivalent = shadowOutput === legacyOutput;
+
+            return {
+                equivalent,
+                ast,
+                plainText: extractPlainTextFromAst(ast),
+                shadowOutput,
+                segments: visitor.segments,
+                report:
+                    `Estado: ${equivalent ? 'COINCIDE' : 'DIFIERE'}\n` +
+                    `Legacy: ${legacyOutput}\n` +
+                    `Shadow: ${shadowOutput}\n\n` +
+                    astToShadowSummary(ast)
+            };
+        } catch (error) {
+            return {
+                equivalent: false,
+                ast: null,
+                plainText: '',
+                shadowOutput: '',
+                report: `Shadow sin resultado: ${error.message}`
+            };
+        }
+    }
+
+    class MLSValidatorVisitor {
+        constructor(validStyles = [
+            'cursiva',
+            'bold',
+            'sans_bold',
+            'sans_bold_italic',
+            'script',
+            'script_bold',
+            'fraktur',
+            'double_struck',
+            'sans',
+            'monospace'
+        ]) {
+            this.validStyles = new Set(validStyles);
+            this.errors = [];
+        }
+
+        validate(ast) {
+            this.errors = [];
+            ast.accept(this);
+            return this.errors;
+        }
+
+        visitDocument(node) {
+            node.children.forEach(child => child.accept(this));
+        }
+
+        visitText() {}
+
+        visitStyle(node) {
+            if (!this.validStyles.has(node.style)) {
+                this.errors.push(`Estilo "${node.style}" no válido`);
+            }
+            node.children.forEach(child => child.accept(this));
+        }
+    }
+
+/* =======================================
+RESTO DEL CÓDIGO
+======================================= */
+
+        const STYLE_STAT_KEYS = [
+            'cursiva',
+            'sans',
+            'bold',
+            'sans_bold',
+            'sans_bold_italic',
+            'script',
+            'script_bold',
+            'fraktur',
+            'double_struck',
+            'monospace'
+        ];
+
+        class MLSStatsVisitor {
+            constructor(baseStyle = 'fraktur') {
+                this.counts = Object.fromEntries(
+                    STYLE_STAT_KEYS.map(style => [style, 0])
+                );
+                this.counts.base = 0;
+                this.counts.blocks = 0;
+                this.counts.maxDepth = 0;
+                this.styleStack = [];
+                this.baseStyle = Object.hasOwn(unicodeMappings, baseStyle)
+                    ? baseStyle
+                    : 'fraktur';
+                this.profile = {
+                    visibleGraphemes: 0,
+                    styledGraphemes: 0,
+                    exclusiveByStyle: Object.fromEntries(
+                        STYLE_STAT_KEYS.map(style => [style, 0])
+                    )
+                };
+            }
+
+            visitDocument(node) {
+                node.children.forEach(child => child.accept(this));
+            }
+
+            visitText(node) {
+                const graphemes = countGraphemes(node.value);
+                this.profile.visibleGraphemes += graphemes;
+                if (this.styleStack.some(style => Object.hasOwn(this.profile.exclusiveByStyle, style))) {
+                    this.profile.styledGraphemes += graphemes;
+                }
+
+                const effectiveStyle = [...this.styleStack]
+                    .reverse()
+                    .find(style => Object.hasOwn(this.profile.exclusiveByStyle, style))
+                    || this.baseStyle;
+                this.profile.exclusiveByStyle[effectiveStyle] += graphemes;
+
+                if (this.styleStack.length === 0) {
+                    this.counts.base += graphemes;
+                    return;
+                }
+
+                this.styleStack.forEach(style => {
+                    if (Object.hasOwn(this.counts, style)) {
+                        this.counts[style] += graphemes;
+                    }
+                });
+            }
+
+            visitStyle(node) {
+                this.counts.blocks++;
+                this.styleStack.push(node.style);
+                this.counts.maxDepth = Math.max(
+                    this.counts.maxDepth,
+                    this.styleStack.length
+                );
+                node.children.forEach(child => child.accept(this));
+                this.styleStack.pop();
+            }
+
+            measure(ast) {
+                ast.accept(this);
+                return {
+                    ...this.counts,
+                    profile: this.profile
+                };
+            }
+        }
+
+        function calculateLexerStats(text) {
+            const tokens = lexerMLS(text);
+            return { tokens: tokens.filter(token => token.type !== 'EOF').length };
+        }
+
+        function countCharactersByStyle(text, baseStyle = 'fraktur') {
+            const counts = {
+                ...Object.fromEntries(STYLE_STAT_KEYS.map(style => [style, 0])),
+                base: null,
+                blocks: null,
+                maxDepth: null,
+                total: countGraphemes(text),
+                valid: false,
+                profile: null
+            };
+
+            try {
+                const ast = new MLSParser(
+                    new TokenStream(lexerMLS(text))
+                ).parseDocument();
+                const measured = new MLSStatsVisitor(baseStyle).measure(ast);
+                return {
+                    ...counts,
+                    ...measured,
+                    valid: true
+                };
+            } catch (error) {
+                if (!(error instanceof MLSParseError)) {
+                    throw error;
+                }
+                return counts;
+            }
+        }
+
+        function updateStats() {
+            const editor = document.getElementById('textEditor');
+            const counts = countCharactersByStyle(
+                editor.value,
+                document.getElementById('baseStyle').value
+            );
+            const lexerStats = calculateLexerStats(editor.value);
+
+            document.getElementById('totalChars').textContent = counts.total;
+            document.getElementById('tokenCount').textContent = lexerStats.tokens;
+            document.getElementById('statsStatus').textContent = counts.valid
+                ? ''
+                : 'Marcado incompleto: métricas AST pendientes';
+
+            const statIds = {
+                base: 'baseCount',
+                cursiva: 'cursivaCount',
+                sans: 'sansCount',
+                bold: 'boldCount',
+                sans_bold: 'sansboldCount',
+                sans_bold_italic: 'sansBoldItalicCount',
+                script: 'scriptRegularCount',
+                script_bold: 'scriptCount',
+                fraktur: 'frakturCount',
+                double_struck: 'doublestruckCount',
+                monospace: 'monospaceCount',
+                blocks: 'blockCount',
+                maxDepth: 'maxDepth'
+            };
+
+            Object.entries(statIds).forEach(([key, id]) => {
+                document.getElementById(id).textContent =
+                    counts.valid ? counts[key] : '—';
+            });
+
+            const profileIds = [
+                'visibleContentCount',
+                'styledContentCount',
+                'styledContentTotal',
+                'styledContentRate',
+                ...STYLE_STAT_KEYS.flatMap(style => [
+                    `exclusive-${style}`,
+                    `exclusive-rate-${style}`
+                ])
+            ];
+            if (!counts.valid) {
+                profileIds.forEach(id => {
+                    document.getElementById(id).textContent = '—';
+                });
+                return;
+            }
+
+            const profile = counts.profile;
+            const visible = profile.visibleGraphemes;
+            const formatRate = count => visible === 0
+                ? '0%'
+                : `${new Intl.NumberFormat('es-ES', {
+                    maximumFractionDigits: 1
+                }).format((count / visible) * 100)}%`;
+
+            document.getElementById('visibleContentCount').textContent = visible;
+            document.getElementById('styledContentCount').textContent =
+                profile.styledGraphemes;
+            document.getElementById('styledContentTotal').textContent = visible;
+            document.getElementById('styledContentRate').textContent =
+                formatRate(profile.styledGraphemes);
+
+            STYLE_STAT_KEYS.forEach(style => {
+                const count = profile.exclusiveByStyle[style];
+                document.getElementById(`exclusive-${style}`).textContent = count;
+                document.getElementById(`exclusive-rate-${style}`).textContent =
+                    formatRate(count);
+            });
+        }
+
+        function saveToHistory() {
+            const editor = document.getElementById('textEditor');
+            const currentText = editor.value;
+
+            if (historyIndex < history.length - 1) {
+                history = history.slice(0, historyIndex + 1);
+            }
+
+            history.push(currentText);
+
+            if (history.length > 20) {
+                history.shift();
+            } else {
+                historyIndex++;
+            }
+
+            updateHistoryInfo();
+        }
+
+        function updateHistoryInfo() {
+            document.getElementById('historyInfo').textContent = 
+                `Cambios: ${history.length} | Pos: ${historyIndex + 1}`;
+        }
+
+        function undoChange() {
+            if (historyIndex > 0) {
+                historyIndex--;
+                document.getElementById('textEditor').value = history[historyIndex];
+                processText();
+                updateStats();
+                updateValidation();
+                updateHistoryInfo();
+                showStatus('⬅️ Deshecho');
+            }
+        }
+
+        function redoChange() {
+            if (historyIndex < history.length - 1) {
+                historyIndex++;
+                document.getElementById('textEditor').value = history[historyIndex];
+                processText();
+                updateStats();
+                updateValidation();
+                updateHistoryInfo();
+                showStatus('➡️ Rehecho');
+            }
+        }
+
+        function loadTemplate(templateName) {
+            const editor = document.getElementById('textEditor');
+            if (templates[templateName]) {
+                saveToHistory();
+                editor.value = templates[templateName];
+                processText();
+                updateStats();
+                updateValidation();
+                showStatus(`📝 Plantilla "${templateName}" cargada`);
+            }
+        }
+
+        function handleInput() {
+            if (!isProcessing) {
+                saveToHistory();
+                updateValidation();
+                updateStats();
+                processText();
+            }
+        }
+
+        function processText() {
+            isProcessing = true;
+            try {
+                const editor = document.getElementById('textEditor');
+                const preview = document.getElementById('previewArea');
+                const baseStyle = document.getElementById('baseStyle').value;
+
+                let text = editor.value;
+                const pattern = /<<(\w+):([^>]+)>>/g;
+
+                let finalText = '';
+                let lastIndex = 0;
+
+                text.replace(pattern, (match, style, content, index) => {
+                    const beforeText = text.substring(lastIndex, index);
+                    finalText += convertToUnicode(beforeText, baseStyle);
+                    if (unicodeMappings[style]) {
+                        finalText += convertToUnicode(content, style);
+                    } else {
+                        finalText += match;
+                    }
+                    lastIndex = index + match.length;
+                    return match;
+                });
+
+                finalText += convertToUnicode(text.substring(lastIndex), baseStyle);
+                latestLegacyOutput = finalText;
+                preview.textContent = latestLegacyOutput || 'Tu texto procesado aparecerá aquí...';
+
+                const shadow = runShadowMode(text, latestLegacyOutput);
+                document.getElementById('shadowReport').textContent = shadow.report;
+                document.getElementById('shadowPlainOutput').textContent =
+                    shadow.ast
+                        ? shadow.plainText || '∅'
+                        : 'No disponible: revisa la sintaxis MLS';
+                latestShadowSegments = shadow.segments || [];
+                latestShadowIsValid = Boolean(shadow.ast);
+                renderShadowSegments(latestShadowSegments);
+            } finally {
+                isProcessing = false;
+            }
+        }
+
+        async function copyResult() {
+            const text = latestLegacyOutput;
+            let clipboardError = null;
+
+            if (navigator.clipboard?.writeText && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showStatus('✅ Copiado al portapapeles');
+                    return;
+                } catch (error) {
+                    clipboardError = error;
+                }
+            }
+
+            const textArea = document.createElement('textarea');
+            try {
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                if (!document.execCommand('copy')) {
+                    throw new Error('El navegador rechazó la operación de copia');
+                }
+                showStatus('✅ Copiado al portapapeles');
+            } catch (error) {
+                showStatus(
+                    `❌ No se pudo copiar: ${(clipboardError || error).message}`
+                );
+            } finally {
+                textArea.remove();
+            }
+        }
+
+        function escapeHTML(text) {
+            return text.replace(/[&<>"']/g, character => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[character]);
+        }
+
+        function shadowSegmentToHTML(segment) {
+            if (segment.kind === 'code') {
+                return `<code style="padding:0.1em 0.3em;border-radius:3px;background:#e5e7eb;color:${segment.color};font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap">${escapeHTML(segment.text)}</code>`;
+            }
+            return `<span style="color:${segment.color}">${escapeHTML(segment.text)}</span>`;
+        }
+
+        function copyShadowSelection() {
+            const output = document.getElementById('shadowColoredOutput');
+            const selection = window.getSelection?.();
+            if (!selection || typeof document.createRange !== 'function') {
+                return false;
+            }
+
+            const previousRanges = [];
+            for (let index = 0; index < selection.rangeCount; index++) {
+                previousRanges.push(selection.getRangeAt(index).cloneRange());
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(output);
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                return document.execCommand('copy');
+            } finally {
+                selection.removeAllRanges();
+                previousRanges.forEach(previousRange => selection.addRange(previousRange));
+            }
+        }
+
+        async function copyShadowResult() {
+            if (!latestShadowIsValid) {
+                showStatus('❌ No hay una salida Shadow válida para copiar');
+                return;
+            }
+
+            const plainText = latestShadowSegments
+                .map(segment => segment.text)
+                .join('');
+            const html = latestShadowSegments
+                .map(shadowSegmentToHTML)
+                .join('');
+
+            let clipboardError = null;
+            if (
+                navigator.clipboard?.write &&
+                window.isSecureContext &&
+                typeof ClipboardItem !== 'undefined'
+            ) {
+                try {
+                    await navigator.clipboard.write([
+                        new ClipboardItem({
+                            'text/plain': new Blob([plainText], { type: 'text/plain' }),
+                            'text/html': new Blob([html], { type: 'text/html' })
+                        })
+                    ]);
+                    showStatus('✅ Copiado Shadow con formato');
+                    return;
+                } catch (error) {
+                    clipboardError = error;
+                }
+            }
+
+            try {
+                if (copyShadowSelection()) {
+                    showStatus('✅ Copiado Shadow con formato');
+                    return;
+                }
+            } catch (error) {
+                clipboardError = error;
+            }
+
+            if (navigator.clipboard?.writeText && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(plainText);
+                    showStatus('✅ Copiado como texto plano (formato enriquecido no disponible)');
+                    return;
+                } catch (error) {
+                    clipboardError = error;
+                }
+            }
+
+            showStatus(
+                clipboardError
+                    ? `❌ No se pudo copiar: ${clipboardError.message}`
+                    : '❌ Este navegador no permite copiar al portapapeles'
+            );
+        }
+
+        function clearEditor() {
+            saveToHistory();
+            document.getElementById('textEditor').value = '';
+            processText();
+            updateStats();
+            updateValidation();
+            showStatus('🗑️ Editor limpiado');
+        }
+
+        function exportHTML() {
+            const font = document.getElementById('fontSelect').value;
+            const htmlExport = createHTMLDocument(
+                escapeHTML(latestLegacyOutput),
+                font,
+                18,
+                'Texto Unicode Magus Ultimus'
+            );
+            downloadHTMLFile(htmlExport, 'magus_ultimus_legacy.html');
+            showStatus('💾 HTML Legacy exportado');
+        }
+
+        function exportShadowHTML() {
+            if (!latestShadowIsValid) {
+                showStatus('❌ No hay una salida Shadow válida para exportar');
+                return;
+            }
+
+            const font = document.getElementById('fontSelect').value;
+            const editor = document.getElementById('textEditor');
+            const profileStats = countCharactersByStyle(
+                editor.value,
+                document.getElementById('baseStyle').value
+            );
+            const coloredOutput = latestShadowSegments
+                .map(shadowSegmentToHTML)
+                .join('');
+            const profile = profileStats.valid
+                ? createShadowProfileHTML(profileStats.profile)
+                : '';
+            const htmlExport = createHTMLDocument(
+                `<main><section class="shadow-text">${coloredOutput}</section>${profile}</main>`,
+                font,
+                16,
+                'Texto Unicode Magus Ultimus — Shadow',
+                '.shadow-text{margin-bottom:24px}.shadow-profile{font-family:Arial,sans-serif;font-size:14px;white-space:normal;background:#fff;padding:16px;border:1px solid #bbb;border-radius:6px}.shadow-profile h2{margin:0 0 8px}.shadow-profile p{margin:4px 0 12px}.shadow-profile table{border-collapse:collapse;width:100%;max-width:640px}.shadow-profile th,.shadow-profile td{padding:6px 10px;border:1px solid #ccc;text-align:left}.shadow-profile th{background:#eee}'
+            );
+            downloadHTMLFile(htmlExport, 'magus_ultimus_shadow.html');
+            showStatus('💾 HTML Shadow exportado con formato');
+        }
+
+        function createShadowProfileHTML(profile) {
+            const visible = profile.visibleGraphemes;
+            const formatRate = count => visible === 0
+                ? '0%'
+                : `${new Intl.NumberFormat('es-ES', {
+                    maximumFractionDigits: 1
+                }).format((count / visible) * 100)}%`;
+            const styleLabels = {
+                cursiva: 'Cursiva',
+                sans: 'Sans',
+                bold: 'Bold',
+                sans_bold: 'Sans Bold',
+                sans_bold_italic: 'Sans Bold Italic',
+                script: 'Script regular',
+                script_bold: 'Script Bold',
+                fraktur: 'Fraktur',
+                double_struck: 'Double Struck',
+                monospace: 'Monospace'
+            };
+            const rows = STYLE_STAT_KEYS.map(style => {
+                const count = profile.exclusiveByStyle[style];
+                return `<tr><th scope="row">${styleLabels[style]}</th><td>${count}</td><td>${formatRate(count)}</td></tr>`;
+            }).join('');
+
+            return `<section class="shadow-profile"><h2>Perfil descriptivo (Shadow)</h2><p>Contenido visible: ${visible} grafemas. Cobertura estilizada: ${profile.styledGraphemes} de ${visible} (${formatRate(profile.styledGraphemes)}).</p><p>Uso exclusivo asignado al estilo reconocido más interno; fuera de bloques, al estilo base. Los porcentajes por estilo usan como denominador el contenido visible.</p><table><thead><tr><th>Estilo</th><th>Grafemas</th><th>Porcentaje</th></tr></thead><tbody>${rows}</tbody></table><p>Los grafemas no transformados por Unicode se incluyen igualmente.</p></section>`;
+        }
+
+        function createHTMLDocument(content, font, fontSize, title, extraStyles = '') {
+            const htmlExport = `<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>${escapeHTML(title)}</title>
+<style>body{font-family:"${font}","Noto Sans",sans-serif;font-size:${fontSize}px;line-height:1.6;padding:20px;background:LightGray;color:#000001;white-space:pre-wrap;overflow-wrap:anywhere;}${extraStyles}</style>
+</head><body>${content}</body></html>`;
+            return htmlExport;
+        }
+
+        function downloadHTMLFile(htmlContent, filename) {
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; 
+            a.download = filename;
+            window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+            a.click();
+        }
+
+        function showStatus(message) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.classList.add('show');
+            setTimeout(() => status.classList.remove('show'), 2500);
+        }
+
+        document.getElementById('baseStyle').addEventListener('change', () => {
+            processText();
+            updateStats();
+        });
+        document.getElementById('fontSelect').addEventListener('change', () => {
+            document.getElementById('previewArea').style.fontFamily = document.getElementById('fontSelect').value;
+            updateShadowFontFamily();
+        });
+
+        window.onload = function() {
+            initializeShadowColorControls();
+            updateShadowFontFamily();
+            saveToHistory();
+            updateStats();
+            updateValidation();
+            processText();
+            showStatus('🎭 MAGUS ULTIMUS listo en segfdo.es');
+        };
+
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                if (e.key === 'z' && !e.shiftKey) {
+                    e.preventDefault();
+                    undoChange();
+                } else if ((e.key === 'z' && e.shiftKey) || e.key === 'y') {
+                    e.preventDefault();
+                    redoChange();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

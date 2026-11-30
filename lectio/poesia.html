@@ -99,8 +99,8 @@ body.loaded { opacity: 1; transition: opacity 0.5s ease; }
     <h3 class="titulo-hacker" style="font-size: 1.2rem; margin-bottom: 1rem;">Banco de Pruebas / Laboratorio</h3>
     
     <div class="botones-interactivos">
-        <button class="btn-hacker" onclick="mostrarCasoA()">Caso A: Cifrado / Inglés</button>
-        <button class="btn-hacker" onclick="mostrarCasoB()">Caso B: Descifrado / Español</button>
+<button class="btn-hacker" onclick="mostrarCasoA()">Caso A: Cifrado / Inglés</button>
+<button class="btn-hacker" onclick="mostrarCasoB()">Caso B: Descifrado / Español</button>
     </div>
 
     <p style="font-size: 0.85rem; margin-bottom: 0.5rem; opacity: 0.8;">Casilla de Respuesta:</p>
@@ -119,14 +119,14 @@ const TEXTO_CIFRADO = `\nRy Mra qr Clguba, cbe Gvz Crgref\n\nOryyb rf zrwbe dhr 
 // Función ROT13 adaptada en JavaScript equivalente a tu script de Python
 function rot13(str) {
     return str.replace(/[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ]/g, function(c) {
-        let code = c.charCodeAt(0);
-        // Manejo básico de mayúsculas/minúsculas ASCII
-        if (code >= 65 && code <= 90) {
-            return String.fromCharCode(((code - 65 + 13) % 26) + 65);
-        } else if (code >= 97 && code <= 122) {
-            return String.fromCharCode(((code - 97 + 13) % 26) + 97);
-        }
-        return c; // Deja intactos acentos o símbolos especiales si los hubiera
+let code = c.charCodeAt(0);
+// Manejo básico de mayúsculas/minúsculas ASCII
+if (code >= 65 && code <= 90) {
+    return String.fromCharCode(((code - 65 + 13) % 26) + 65);
+} else if (code >= 97 && code <= 122) {
+    return String.fromCharCode(((code - 97 + 13) % 26) + 97);
+}
+return c; // Deja intactos acentos o símbolos especiales si los hubiera
     });
 }
 

@@ -76,7 +76,7 @@
     display: flex;
     justify-content: center;  /* Centra horizontalmente el contenido */
     align-items: center;      /* Centra verticalmente el contenido */
-    height: 600px;            /* Altura del contenedor, ajustable segÃƒÂºn sea necesario */
+    height: 600px;    /* Altura del contenedor, ajustable segÃƒÂºn sea necesario */
   }
   
   .image-container {
@@ -84,8 +84,8 @@
   }
   
   .image-container img {
-    max-width: 100%;           /* Asegura que la imagen no sea mÃƒÂ¡s ancha que el contenedor */
-    max-height: 100%;          /* Asegura que la imagen no sea mÃƒÂ¡s alta que el contenedor */
+    max-width: 100%;   /* Asegura que la imagen no sea mÃƒÂ¡s ancha que el contenedor */
+    max-height: 100%;  /* Asegura que la imagen no sea mÃƒÂ¡s alta que el contenedor */
     vertical-align: super;    /* Alinea verticalmente la imagen dentro del contenedor */
   }
   
@@ -162,14 +162,14 @@
   
   /* Estilo para los tÃƒÂ­tulos de la tabla */
   th {
-    font-weight: bold;         /* Texto en negrita */
+    font-weight: bold; /* Texto en negrita */
   }
   
   /* Estilo para las celdas de la tabla */
   
-  td,th,tr {                   /* Estilo de lÃƒÂ­nea para las celdas */
-    padding: 8px;              /* Espaciado interno */
-    text-align: left;          /* AlineaciÃƒÂ³n del texto */
+  td,th,tr {   /* Estilo de lÃƒÂ­nea para las celdas */
+    padding: 8px;      /* Espaciado interno */
+    text-align: left;  /* AlineaciÃƒÂ³n del texto */
   }
   
   /* Estilo alternativo para filas pares */
@@ -214,8 +214,8 @@
   }
   
   .tabla-container {
-    margin: 0 auto;            /* Centrar la tabla horizontalmente */
-    width: fit-content;        /* Ajustar el ancho al contenido de la tabla */
+    margin: 0 auto;    /* Centrar la tabla horizontalmente */
+    width: fit-content;/* Ajustar el ancho al contenido de la tabla */
   }
   
   .container
@@ -254,8 +254,8 @@
   
       /* Estilos para dispositivos con un ancho mÃƒÂ¡ximo de 600px (mÃƒÂ³viles) */
       @media (max-width: 600px) {
-        nav, article {
-          width: 100%;
-        }
+nav, article {
+  width: 100%;
+}
       }
   
