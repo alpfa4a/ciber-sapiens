@@ -214,12 +214,13 @@
             line-height: 1.6;
         }
 
-        .shadow-output code.shadow-code {
+        .shadow-output span.shadow-code {
             padding: 0.1em 0.3em;
             border-radius: 3px;
             background: #e5e7eb;
             color: inherit;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: inherit;
+            line-height: inherit;
             white-space: pre-wrap;
         }
 
@@ -603,7 +604,7 @@
                         </div>
                     </div>
                     <small class="shadow-contrast-note">El panel adapta los colores de baja legibilidad al fondo oscuro. Copia y exportación conservan los colores configurados.</small>
-                    <small class="shadow-contrast-note">En Shadow, &lt;code&gt;texto&lt;/code&gt; se muestra literal y en monoespaciado; Legacy no cambia.</small>
+                    <small class="shadow-contrast-note">En Shadow, &lt;code&gt;texto&lt;/code&gt; usa el mapeo Unicode Monospace de Magus y conserva su fondo; Legacy no cambia.</small>
                     <pre id="shadowReport">Esperando entrada...</pre>
                 </div>
                 
@@ -1448,10 +1449,14 @@ TOKEN STREAM (FASE 8.2-B)
 
             while ((match = codePattern.exec(node.value)) !== null) {
                 appendStyledText(node.value.slice(lastIndex, match.index));
-                this.output.push(match[1]);
+                this.context.push('monospace');
+                const codeStyle = this.context.compose();
+                const codeText = convertToUnicode(match[1], codeStyle.effectiveStyle);
+                this.context.pop();
+                this.output.push(codeText);
                 this.segments.push({
-                    text: match[1],
-                    color: effective.effectiveColor,
+                    text: codeText,
+                    color: codeStyle.effectiveColor,
                     kind: 'code'
                 });
                 lastIndex = codePattern.lastIndex;
@@ -1680,14 +1685,26 @@ TOKEN STREAM (FASE 8.2-B)
         return (lighter + 0.05) / (darker + 0.05);
     }
 
+    function getShadowCodeColor(configuredColor) {
+        const codeBackground = '#e5e7eb';
+        if (
+            typeof configuredColor === 'string' &&
+            /^#[0-9a-f]{6}$/i.test(configuredColor) &&
+            getContrastRatio(configuredColor, codeBackground) >= 4.5
+        ) {
+            return configuredColor;
+        }
+        return '#1e2233';
+    }
+
     function renderShadowSegments(segments) {
         const output = document.getElementById('shadowColoredOutput');
         output.textContent = '';
         segments.forEach(segment => {
             if (segment.kind === 'code') {
-                const code = document.createElement('code');
+                const code = document.createElement('span');
                 code.className = 'shadow-code';
-                code.style.color = segment.color;
+                code.style.color = getShadowCodeColor(segment.color);
                 code.textContent = segment.text;
                 output.appendChild(code);
                 return;
@@ -2170,7 +2187,8 @@ RESTO DEL CÓDIGO
 
         function shadowSegmentToHTML(segment) {
             if (segment.kind === 'code') {
-                return `<code style="padding:0.1em 0.3em;border-radius:3px;background:#e5e7eb;color:${segment.color};font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap">${escapeHTML(segment.text)}</code>`;
+                const color = getShadowCodeColor(segment.color);
+                return `<span style="padding:0.1em 0.3em;border-radius:3px;background:#e5e7eb;color:${color};font-size:inherit;line-height:inherit;white-space:pre-wrap">${escapeHTML(segment.text)}</span>`;
             }
             return `<span style="color:${segment.color}">${escapeHTML(segment.text)}</span>`;
         }
