@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de Usuario · MAGUS Ultimus</title>
+    
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="manifest" href="images/site.webmanifest">
+
+<style>
+:root{
+    color-scheme: light dark;
+
+    --bg:#ffffff;
+    --panel:#f6f8fa;
+    --text:#1f2328;
+    --muted:#57606a;
+    --border:#d0d7de;
+    --accent:#0969da;
+    --code:#eef2f7;
+}
+
+@media (prefers-color-scheme: dark){
+:root{
+    --bg:#0d1117;
+    --panel:#161b22;
+    --text:#e6edf3;
+    --muted:#8b949e;
+    --border:#30363d;
+    --accent:#58a6ff;
+    --code:#21262d;
+}
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:system-ui,sans-serif;
+    line-height:1.7;
+    background:var(--bg);
+    color:var(--text);
+}
+
+.wrapper{
+    width:min(100% - 2rem, 1200px);
+    margin:auto;
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:2rem;
+    padding:2rem 0;
+}
+
+aside{
+    position:sticky;
+    top:1rem;
+    align-self:start;
+    border:1px solid var(--border);
+    background:var(--panel);
+    border-radius:1rem;
+    padding:1rem;
+}
+
+aside h2{
+    margin-top:0;
+    font-size:1rem;
+}
+
+aside ul{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+aside li{
+    margin:.5rem 0;
+}
+
+aside a{
+    color:var(--accent);
+    text-decoration:none;
+}
+
+main{
+    min-width:0;
+}
+
+header.hero{
+    padding:2rem;
+    border:1px solid var(--border);
+    border-radius:1rem;
+    background:var(--panel);
+    margin-bottom:2rem;
+}
+
+.eyebrow{
+    font-size:.75rem;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--muted);
+    font-weight:700;
+}
+
+h1{
+    margin:.3rem 0;
+    font-size:2.2rem;
+}
+
+h2{
+    margin-top:3rem;
+    padding-bottom:.5rem;
+    border-bottom:1px solid var(--border);
+}
+
+code{
+    background:var(--code);
+    padding:.15rem .35rem;
+    border-radius:.3rem;
+}
+
+pre{
+    overflow:auto;
+    border:1px solid var(--border);
+    background:var(--code);
+    border-radius:.75rem;
+    padding:1rem;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:1rem 0;
+}
+
+th,td{
+    border:1px solid var(--border);
+    padding:.75rem;
+    text-align:left;
+}
+
+th{
+    background:var(--panel);
+}
+
+.card{
+    border:1px solid var(--border);
+    background:var(--panel);
+    padding:1rem;
+    border-radius:.75rem;
+    margin:1rem 0;
+}
+
+footer{
+    margin-top:4rem;
+    text-align:center;
+    color:var(--muted);
+}
+
+@media(max-width:900px){
+
+.wrapper{
+    grid-template-columns:1fr;
+}
+
+aside{
+    position:static;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<aside>
+<h2>Contenido</h2>
+
+<ul>
+<li><a href="#que-es">¿Qué es MAGUS?</a></li>
+<li><a href="#interfaz">Interfaz</a></li>
+<li><a href="#estilo-base">Estilo base</a></li>
+<li><a href="#mls">Marcadores MLS</a></li>
+<li><a href="#anidamiento">Anidamiento</a></li>
+<li><a href="#barra">Barra de estilos</a></li>
+<li><a href="#plantillas">Plantillas</a></li>
+<li><a href="#guardar">Guardar y abrir</a></li>
+<li><a href="#exportar">Exportación</a></li>
+<li><a href="#copiar">Copiar resultado</a></li>
+<li><a href="#html-md">HTML → Markdown</a></li>
+<li><a href="#md-html">Markdown → HTML</a></li>
+<li><a href="#estadisticas">Estadísticas</a></li>
+<li><a href="#inspeccion">Inspección técnica</a></li>
+<li><a href="#privacidad">Privacidad</a></li>
+<li><a href="#flujo">Flujo recomendado</a></li>
+</ul>
+</aside>
+
+<main>
+
+<header class="hero">
+<p class="eyebrow">Proyecto Ciber Sapiens</p>
+<h1>MAGUS Ultimus</h1>
+<p><strong>Manual de Usuario</strong></p>
+<p>
+Editor Unicode experimental basado en MLS (Magus Layout Syntax).
+Generación tipográfica Unicode, exportación de documentos y análisis
+léxico mediante el motor Shadow.
+</p>
+</header>
+
+<section id="que-es">
+<h2>¿Qué es MAGUS?</h2>
+
+<p>
+MAGUS Ultimus es un editor Unicode experimental diseñado para trabajar
+con MLS (Magus Layout Syntax).
+</p>
+
+<p>Permite:</p>
+
+<ul>
+<li>Escribir documentos MLS.</li>
+<li>Aplicar transformaciones tipográficas Unicode.</li>
+<li>Visualizar resultados en tiempo real.</li>
+<li>Exportar documentos.</li>
+<li>Convertir HTML y Markdown.</li>
+<li>Inspeccionar tokens y AST.</li>
+</ul>
+
+</section>
+
+<section id="interfaz">
+<h2>Interfaz principal</h2>
+
+<div class="card">
+<h3>Texto de entrada</h3>
+<p>Zona de edición MLS.</p>
+</div>
+
+<div class="card">
+<h3>Vista previa Shadow</h3>
+<p>Resultado transformado generado en tiempo real.</p>
+</div>
+
+</section>
+
+<section id="estilo-base">
+<h2>Estilo base</h2>
+
+<table>
+<tr>
+<th>Estilo</th>
+<th>Descripción</th>
+</tr>
+
+<tr><td>Plain text</td><td>Sin transformación</td></tr>
+<tr><td>Cursiva</td><td>Unicode cursivo</td></tr>
+<tr><td>Sans</td><td>Unicode Sans</td></tr>
+<tr><td>Bold</td><td>Unicode negrita</td></tr>
+<tr><td>Sans Bold</td><td>Sans negrita</td></tr>
+<tr><td>Sans Bold Italic</td><td>Sans negrita cursiva</td></tr>
+<tr><td>Script</td><td>Estilo manuscrito</td></tr>
+<tr><td>Script Bold</td><td>Manuscrito en negrita</td></tr>
+<tr><td>Fraktur</td><td>Estilo gótico</td></tr>
+<tr><td>Double Struck</td><td>Estilo matemático</td></tr>
+<tr><td>Monospace</td><td>Ancho fijo</td></tr>
+</table>
+
+</section>
+
+<section id="mls">
+<h2>Marcadores MLS</h2>
+
+<p>Sintaxis básica:</p>
+
+<pre><code>&lt;&lt;estilo:texto&gt;&gt;</code></pre>
+
+<p>Ejemplo:</p>
+
+<pre><code>&lt;&lt;bold:hola&gt;&gt;</code><br><code>𝐡𝐨𝐥𝐚</code></pre>
+
+<p>Otro ejemplo:</p>
+
+<pre><code>&lt;&lt;script:Magus&gt;&gt;</code><br><code>ℳ𝒶ℊ𝓊𝓈</code></pre>
+
+</section>
+
+<section id="anidamiento">
+<h2>Anidamiento de estilos</h2>
+
+<p>Los marcadores MLS pueden contener otros marcadores.</p>
+
+<pre><code>&lt;&lt;bold:Texto &lt;&lt;script:firma&gt;&gt;&gt;&gt;</code><br><code>𝐓𝐞𝐱𝐭𝐨 𝒻𝒾𝓇𝓂𝒶</code></pre>
+
+<p>
+El motor Shadow analizará internamente la estructura y su profundidad.
+</p>
+
+</section>
+
+<section id="barra">
+<h2>Barra de estilos rápidos</h2>
+
+<ol>
+<li>Seleccionar texto.</li>
+<li>Pulsar un estilo.</li>
+<li>MAGUS insertará automáticamente la sintaxis MLS.</li>
+</ol>
+
+</section>
+
+<section id="plantillas">
+<h2>Plantillas rápidas</h2>
+
+<ul>
+<li>Legal</li>
+<li>Académica</li>
+<li>Creativa</li>
+<li>Fórmula</li>
+</ul>
+
+</section>
+
+<section id="guardar">
+<h2>Guardar y abrir documentos</h2>
+
+<h3>Guardar</h3>
+
+<p>
+Genera un archivo JSON que conserva texto, estilo base y versión MLS.
+</p>
+
+<h3>Abrir</h3>
+
+<p>
+Permite restaurar una sesión MLS previamente guardada.
+</p>
+
+</section>
+
+<section id="exportar">
+<h2>Exportación</h2>
+
+<ul>
+<li>TXT</li>
+<li>Markdown</li>
+<li>HTML</li>
+</ul>
+
+<p>
+Todos los formatos utilizan codificación UTF-8.
+</p>
+
+</section>
+
+<section id="copiar">
+<h2>Copiar resultado</h2>
+
+<p>
+El botón «Copiar texto y formato» intenta copiar tanto HTML como
+Unicode cuando el destino lo permite.
+</p>
+
+</section>
+
+<section id="html-md">
+<h2>Conversión HTML → Markdown</h2>
+
+<ol>
+<li>Pegar HTML.</li>
+<li>Pulsar «Convertir a Markdown».</li>
+<li>Revisar el resultado.</li>
+<li>Exportar si se desea.</li>
+</ol>
+
+</section>
+
+<section id="md-html">
+<h2>Conversión Markdown → HTML</h2>
+
+<ol>
+<li>Pegar Markdown.</li>
+<li>Pulsar «Convertir a HTML».</li>
+<li>Revisar la vista previa.</li>
+<li>Exportar HTML.</li>
+</ol>
+
+</section>
+
+<section id="estadisticas">
+<h2>Estadísticas del documento</h2>
+
+<ul>
+<li><strong>Tokens</strong></li>
+<li><strong>Grafemas visibles</strong></li>
+<li><strong>Grafemas estilizados</strong></li>
+<li><strong>Bloques</strong></li>
+<li><strong>Profundidad máxima</strong></li>
+</ul>
+
+<p>
+Estas métricas son generadas por el motor Shadow durante el análisis.
+</p>
+
+</section>
+
+<section id="inspeccion">
+<h2>Inspección técnica</h2>
+
+<p>
+La sección «Inspección técnica de tokens y AST» muestra información
+interna para depuración:
+</p>
+
+<ul>
+<li>Tokens</li>
+<li>AST</li>
+<li>Diagnósticos</li>
+<li>Información de desarrollo</li>
+</ul>
+
+</section>
+
+<section id="privacidad">
+<h2>Privacidad</h2>
+
+<ul>
+<li>Procesamiento local.</li>
+<li>Sin registro de usuario.</li>
+<li>Sin subida de documentos.</li>
+<li>Sin servicios externos necesarios.</li>
+</ul>
+
+</section>
+
+<section id="flujo">
+<h2>Flujo de trabajo recomendado</h2>
+
+<ol>
+<li>Escribir el documento MLS.</li>
+<li>Aplicar estilos.</li>
+<li>Revisar la Vista Shadow.</li>
+<li>Consultar estadísticas.</li>
+<li>Inspeccionar Tokens y AST.</li>
+<li>Exportar.</li>
+<li>Guardar el documento MLS.</li>
+</ol>
+</section>
+
+<footer>
+<p><strong>MAGUS Ultimus</strong></p>
+<p>MLS 1.001 · Shadow Engine · Proyecto Ciber Sapiens</p>
+<p>© 2026 segfdo.es</p>
+</footer>
+
+</main>
+</div>
+
+</body>
+</html>
