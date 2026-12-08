@@ -210,8 +210,8 @@ footer { margin-top: 42px; padding-top: 16px; border-top: 1px solid var(--borde)
     const mapping = unicodeMappings[style] || unicodeMappings.cursiva;
 
     return [...text.normalize('NFD')]
-        .map(caracter => mapping[caracter] || caracter)
-        .join('');
+.map(caracter => mapping[caracter] || caracter)
+.join('');
 }</pre>
 <div class="bloque">
   <span class="etiqueta">Qué hace cada paso</span>

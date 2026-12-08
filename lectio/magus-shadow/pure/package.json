@@ -1,0 +1,8 @@
+{
+  "name": "magus-shadow-pure",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "marked": "18.4.0"
+  }
+}
