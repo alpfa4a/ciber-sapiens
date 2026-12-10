@@ -4,9 +4,18 @@ import { lowerMLSToDocumentModel } from '../mls/document-model.js';
 import { convertToUnicode } from './unicode-mapper.js';
 
 function escapeMarkdown(text) {
+    return String(text).replace(
+        /([\\`*_{}\[\]()#+|>~:-])/g,
+        '\\$1'
+    );
+}
+
+/*
+function escapeMarkdown(text) {
     return text.replace(/[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~\t]/g,
         character => `&#${character.codePointAt(0)};`);
 }
+*/
 
 export class MarkdownRenderer {
     constructor({ baseStyle = null } = {}) {

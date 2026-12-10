@@ -45,8 +45,14 @@ export function importStructuredHTML(html, document) {
         const result = [];
         for (const node of nodes) {
             if (node.nodeType === 3) {
-                const text = node.nodeValue.replace(/[\t\n\r\f ]+/g, ' ');
-                if (text) result.push({ type: 'text', text });
+                const text = node.nodeValue
+                    .replace(/\r\n/g, '\n')
+                    .replace(/\r/g, '\n')
+                    .replace(/[ \t\f]+/g, ' ');
+                
+                if (text) {
+                    result.push({ type: 'text', text });
+                }
                 continue;
             }
             if (node.nodeType !== 1) continue;

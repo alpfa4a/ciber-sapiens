@@ -2280,9 +2280,12 @@ const { convertToUnicode } = __require("./renderers/unicode-mapper.js");
 const { resolveBaseStyle, resolveDocumentStyle } = __require("./renderers/document-styles.js");
 const { decodeDocumentEntity } = __require("./renderers/document-entity.js");
 function escapeText(text) {
-    return text.replace(/[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]/g,
-        character => `&#${character.codePointAt(0)};`);
+    return String(text).replace(
+        /([\\`*_{}\[\]()#+|>~-])/g,
+        '\\$1'
+    );
 }
+
 
 function renderInline(nodes, active = [], style = 'plain') {
     const merged = [];
@@ -2295,7 +2298,8 @@ function renderInline(nodes, active = [], style = 'plain') {
         }
     }
     return merged.map(node => {
-        if (node.type === 'text') return escapeText(convertToUnicode(node.text, style));
+        
+        if (node.type === 'text') return escapeText(convertToUnicode(node.text, style)).replace(/\n/g, '  \n');
         if (node.type === 'entity') {
             if (!/^&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]+);$/i.test(node.text)) {
                 throw new TypeError('Entidad de documento no válida');
@@ -2395,9 +2399,18 @@ const { validateDocumentModel } = __require("./semantics/document-model.js");
 const { lowerMLSToDocumentModel } = __require("./mls/document-model.js");
 const { convertToUnicode } = __require("./renderers/unicode-mapper.js");
 function escapeMarkdown(text) {
+    return String(text).replace(
+        /([\\`*_{}\[\]()#+|>~:-])/g,
+        '\\$1'
+    );
+}
+
+/*
+function escapeMarkdown(text) {
     return text.replace(/[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~\t]/g,
         character => `&#${character.codePointAt(0)};`);
 }
+*/
 
 class MarkdownRenderer {
     constructor({ baseStyle = null } = {}) {
@@ -2611,8 +2624,14 @@ function importStructuredHTML(html, document) {
         const result = [];
         for (const node of nodes) {
             if (node.nodeType === 3) {
-                const text = node.nodeValue.replace(/[\t\n\r\f ]+/g, ' ');
-                if (text) result.push({ type: 'text', text });
+                const text = node.nodeValue
+                    .replace(/\r\n/g, '\n')
+                    .replace(/\r/g, '\n')
+                    .replace(/[ \t\f]+/g, ' ');
+                
+                if (text) {
+                    result.push({ type: 'text', text });
+                }
                 continue;
             }
             if (node.nodeType !== 1) continue;

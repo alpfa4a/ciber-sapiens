@@ -4,9 +4,12 @@ import { resolveBaseStyle, resolveDocumentStyle } from './document-styles.js';
 import { decodeDocumentEntity } from './document-entity.js';
 
 function escapeText(text) {
-    return text.replace(/[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~]/g,
-        character => `&#${character.codePointAt(0)};`);
+    return String(text).replace(
+        /([\\`*_{}\[\]()#+|>~-])/g,
+        '\\$1'
+    );
 }
+
 
 function renderInline(nodes, active = [], style = 'plain') {
     const merged = [];
@@ -19,7 +22,8 @@ function renderInline(nodes, active = [], style = 'plain') {
         }
     }
     return merged.map(node => {
-        if (node.type === 'text') return escapeText(convertToUnicode(node.text, style));
+        
+        if (node.type === 'text') return escapeText(convertToUnicode(node.text, style)).replace(/\n/g, '  \n');
         if (node.type === 'entity') {
             if (!/^&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]+);$/i.test(node.text)) {
                 throw new TypeError('Entidad de documento no válida');
